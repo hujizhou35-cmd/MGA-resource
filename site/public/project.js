@@ -15,7 +15,8 @@ export function importProject(value) {
   const p={schema:PROJECT_FORMAT,id:value.id,seed:value.seed,round:value.round,name:clean(value.name,80),style:{},saved:[],selected:[],adopted:[]};
   if(value.style!=null&&(typeof value.style!=='object'||Array.isArray(value.style)))throw Error('Invalid style');
   for(const [k,v] of Object.entries(value.style||{})){
-    if(!['color_mode','representation','detail','realism','series'].includes(k)||typeof v!=='string'||!v||v.length>256)throw Error('Invalid style value');
+    if(!['style','color_mode','representation','detail','realism','series'].includes(k)||typeof v!=='string'||!v||v.length>256||
+      (k==='style'&&!['flat','line','silhouette','detailed'].includes(v)))throw Error('Invalid style value');
     p.style[k]=v;
   }
   for(const k of ['saved','selected','adopted']){
@@ -33,7 +34,14 @@ export function importProject(value) {
   }
   return p;
 }
-export function requestContext(project,projects,mode) {
-  const adopted=projects.filter(p=>p.id!==project.id).flatMap(p=>[...new Set(p.adopted.map(x=>x.family_id))].map(family_id=>({family_id,status:'adopted'})));
-  return {mode,seed:project.seed+'-'+project.round,project:{style:project.style,selected:project.selected.map(({asset_id,family_id,file_sha256})=>({asset_id,family_id,file_sha256}))},history:{adopted}};
+export function requestContext(project,_projects,mode) {
+  return {mode,seed:project.seed+'-'+project.round,project:{style:project.style,selected:project.selected.map(({asset_id,family_id,file_sha256})=>({asset_id,family_id,file_sha256}))}};
+}
+export function prioritizeLocal(results,project,projects) {
+  const used=new Map();
+  for(const p of projects)if(p.id!==project.id){
+    for(const id of new Set(p.adopted.map(x=>x.family_id)))used.set(id,(used.get(id)||0)+1);
+  }
+  return [...results].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||
+    (b.rank_band||0)-(a.rank_band||0)||(used.get(a.family_id)||0)-(used.get(b.family_id)||0));
 }

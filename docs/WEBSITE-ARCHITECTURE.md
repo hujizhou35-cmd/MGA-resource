@@ -1,5 +1,13 @@
 # 网站架构与运行记录
 
+## 2026 年 12 月 12 日发布
+
+[MGA-resource 正式站](https://mga-resource-mainly-for-agent.pages.dev/) · 项目作者 **Jizhou Hu** · China Medical University
+
+工作台与 [Agent 入口](https://mga-resource-mainly-for-agent.pages.dev/agent)共用 v2 目录与检索接口。现在按主体进入 [19 个一级分类、86 个目录节点](SUBJECT-PAGES.zh-CN.md)。保留 v1 单项调用、旧分类映射和原文件地址。项目作者署名和单件插图署名分别管理。
+
+从已提交的版本在仓库根目录运行 `node scripts/stage-subject-site.mjs`，校验索引并生成站点目录。发布使用脚本输出的目录和 `site/wrangler.jsonc`，由 `site` 目录中的 Wrangler 打包对应版本的 Pages Functions。正式分支为 `main`。通过 [version.json](https://mga-resource-mainly-for-agent.pages.dev/version.json) 核对实际提交和目录摘要。旧版静态说明文件继续由固定部署 `ab4c59ec` 提供，保留该部署。旧构建流程和下方运行记录仅供历史核对。
+
 ## 工作台升级
 
 站点继续使用同一 Free Pages 项目和 D1 v13。工作台首页、项目故事、来源目录及 Agent 指南独立；中英界面共享同一数据。/catalog-info.json 由冻结发布清单与部署 SQL 派生。`/v1/browse`、精简响应和本机项目交换均不修改目录、原件或科学属性。

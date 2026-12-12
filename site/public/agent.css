@@ -1,0 +1,90 @@
+@charset "UTF-8";
+:root {
+  --bg:#f5f7f8; --surface:#fff; --ink:#143348; --muted:#526974;
+  --accent:#006b65; --pale:#e4f5f0; --line:#cfdee2; --focus:#b46114;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;
+}
+.agent {font-family:system-ui,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.agent-head {background:white;border-bottom:1px solid var(--line)}
+.agent-head>div,.wordmark,.heading,.refs,.samples,.sample-top,.runline {display:flex;align-items:center}
+.agent-head>div {max-width:1540px;margin:auto;gap:clamp(15px,4vw,68px);padding:0 clamp(16px,4vw,50px);min-height:68px}
+.wordmark {text-decoration:none;font-size:1.35rem;letter-spacing:-.04em;color:var(--ink);font-weight:750}
+.wordmark span:last-child {font-weight:500}
+.mark {width:29px;height:29px;border-radius:50%;margin-right:10px;background:#076962;position:relative;transform:rotate(-26deg)}
+.mark::before,.mark::after {content:"";position:absolute;border-radius:50%}
+.mark::before {inset:3px;border:1px solid #b7ebe4;border-right-color:transparent}
+.mark::after {width:8px;height:8px;background:#edfbf9;top:9px;left:7px;box-shadow:8px -3px 0 -2px #f8c77c,7px 8px 0 -1px #8bd4c3}
+.agent-head nav {gap:clamp(10px,2vw,34px)}
+.agent-head nav a {display:block;padding:22px 0 20px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.agent-head nav a:is([aria-current],:hover) {color:var(--accent);border-color:var(--accent)}
+#language {margin-left:auto;font-size:.88rem}
+.manual {width:min(1150px,92%);margin:auto;overflow-wrap:anywhere}
+.heading {justify-content:space-between;flex-wrap:wrap;gap:14px;padding:clamp(26px,4vw,50px) 0 24px}
+.manual h1 {font-family:inherit;line-height:1.15;font-weight:730;letter-spacing:-.035em;font-size:clamp(1.75rem,3.4vw,2.65rem);margin:0 0 .26em}
+.manual h2 {font-size:1.3rem;line-height:1.25;letter-spacing:-.018em;margin:0 0 9px}
+.manual p {font-size:.96rem;line-height:1.65;margin:6px 0;color:var(--muted)}
+.manual small {display:block;line-height:1.5;color:var(--muted)}
+.refs {gap:8px 20px;flex-wrap:wrap;font-weight:580;font-size:.9rem}
+.console {display:grid;grid-template-columns:minmax(275px,34%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px #15374a08}
+.edit,.sample,#output {padding:clamp(16px,2.4vw,28px);min-width:0}
+.samples {gap:3px;flex-wrap:wrap;padding:3px;background:var(--bg);border-radius:7px}
+.samples button {font-size:.85rem;flex:1 0 max-content;background:transparent;color:var(--muted);padding:.4rem .35rem;border:1px solid transparent}
+.samples button:is(:hover,[aria-pressed=true]) {background:white;border-color:var(--line);color:var(--accent)}
+.samples button[aria-pressed=true] {font-weight:650}
+.edit label {display:block;margin:14px 0 5px;font-size:.88rem;font-weight:650}
+.edit textarea,.edit select {border:1px solid #a5bbbf;width:100%;display:block;background:white;color:var(--ink);border-radius:6px}
+.edit textarea {resize:vertical;max-height:16rem;padding:8px 10px;font:1rem/1.4 var(--mono)}
+.edit small {margin-top:6px;font-size:.79rem}
+.edit select {font-size:.9rem}
+.sample,#output {display:flex;flex-direction:column;background:#112e41;color:#f8fffd;border-radius:0 13px 13px 0}
+.sample-top {gap:12px;flex-wrap:wrap}
+.sample-top strong {color:#89e3cc;font:700 .94rem var(--mono)}
+.sample-top code {font:1rem var(--mono)}
+.sample-top button {margin-left:auto;font-size:.83rem;color:#d5f7f4;background:transparent;border-color:#5e8295}
+.sample-top button:hover {background:#20465a}
+.manual pre {white-space:pre-wrap;font:.89rem/1.65 var(--mono);margin:16px 0;overflow-wrap:anywhere}
+.sample pre,#output pre {background:none;color:inherit;border:none;padding:20px 0;border-top:1px solid #315065}
+#command {font-size:clamp(.91rem,1.4vw,1.07rem);max-height:340px}
+.runline {gap:12px 18px;flex-wrap:wrap;margin-top:auto}
+.runline small {color:#c3d9e0;flex:1 1 175px}
+.runline button {font-size:.91rem;color:#092c2c;background:#91e4ce;border:0;font-weight:660;padding:.66rem 1.1rem}
+.sample :focus-visible,#output :focus-visible {outline-color:#ffd58f}
+#output {margin-top:12px;border-radius:12px}
+#output pre {margin-bottom:0;max-height:26rem;overflow:auto;padding-bottom:0}
+#response {margin:32px 0}
+.rails {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;background:white;margin:16px 0}
+.rails div {--key:var(--accent);padding:21px;min-width:0}
+.rails div+div {border-left:1px solid var(--line);--key:#674198}
+.rails div:last-child {--key:#90490a}
+.rails dt {position:relative;font:650 .94rem/1.5 var(--mono);padding-left:16px;color:var(--key)}
+.rails dt::before {content:"";position:absolute;width:8px;height:8px;top:.47em;left:0;background:var(--key);border-radius:50%}
+.rails dd {font-size:.91rem;margin:0;color:var(--muted)}
+.rails b {display:block;color:var(--ink);margin:8px 0 3px}
+.manual p code {font:.9em var(--mono);color:var(--accent);background:var(--pale);padding:.12rem .24rem;border-radius:3px}
+.reference {display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.reference>div {border-top:1px solid var(--line);min-width:0;padding:26px 0}
+.manual pre.example {font-size:.82rem;background:white;border-radius:8px;margin:12px 0 7px}
+.copy-example {display:block;font-size:.8rem;margin:0 0 12px auto;padding:.32rem .55rem}
+.manual details {padding:15px 0;border-top:1px solid var(--line)}
+.manual summary {font-weight:640;font-size:1rem}
+.manual footer {border-top:1px solid var(--line);padding:24px 0 46px}
+#notice:not(:empty) {box-shadow:0 1px 8px #1236;background:#fff}
+@media(max-width:800px){
+  .console,.rails,.reference {grid-template-columns:minmax(0,1fr)}
+  .sample {border-radius:0 0 13px 13px}
+  .rails div+div {border:0;border-top:1px solid var(--line)}
+  .rails div {padding:15px 18px}
+  .rails b {display:inline;margin-right:.48rem}
+  .rails dd {margin-top:6px}
+  .agent-head>div {flex-wrap:wrap;gap:6px;padding-top:10px}
+  .agent-head nav {order:3;flex-basis:100%;gap:12px;justify-content:space-between;font-size:.85rem}
+  .agent-head nav a {padding:6px 0 10px}
+}
+@media(max-width:400px) {
+  .wordmark {font-size:1.12rem}
+  .sample-top {gap:8px}
+  .sample-top code {font-size:.84rem}
+  .sample-top button {padding:.45rem .55rem}
+  .edit,.sample,#output {padding:13px}
+  .manual {width:94%}
+}

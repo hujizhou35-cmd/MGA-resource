@@ -1,5 +1,6 @@
 import {prepareWindowSearch, finishWindowSearch, materializeResult, stableStringify, RANKING_VERSION, INDEX_VERSION} from '../../../mga_resources/search-core.mjs';
 import {optimizeSQL, EXECUTION} from '../../lib/sql-adapter.mjs';
+import {selectPage,hydrate} from '../../lib/subject-search.mjs';
 
 const CATALOG='f3f869f4ed24e4582ff26c46fabb64a1e68593d2a731eff66e728ec6b280f377';
 const CORE='679abe5bf0b62d35f2b849d0e49a48020a6a54a2969ea9ab01dabb6c29c6e0c5';
@@ -20,7 +21,7 @@ export function validateRequest(input,browse=false) {
   for(const key of ['filters','history','project','preferences'])if(input[key]!=null&&!record(input[key]))throw new Error(key+' must be an object');
   if(input.seed!=null&&(typeof input.seed!=='string'||input.seed.length>256))throw new Error('seed must be a string of at most 256 characters');
   if(input.response_profile!=null&&!['full','compact'].includes(input.response_profile))throw new Error('response_profile must be full or compact');
-  if(input.cursor!=null&&(typeof input.cursor!=='string'||input.cursor.length>256))throw new Error('Invalid cursor');
+  if(input.cursor!=null&&(typeof input.cursor!=='string'||input.cursor.length>((input.filters?.category||input.unclassified)?4096:256)))throw new Error('Invalid cursor');
   if(input.project?.style!=null&&!record(input.project.style))throw new Error('project.style must be an object');
   if(input.project?.selected!=null&&(!Array.isArray(input.project.selected)||input.project.selected.some(p=>!record(p)||!identifier(p.family_id)||!hash(p.file_sha256)||(p.asset_id!=null&&!identifier(p.asset_id)))))throw new Error('Invalid project.selected');
   if(input.history?.adopted!=null&&(!Array.isArray(input.history.adopted)||input.history.adopted.some(p=>!record(p)||!identifier(p.family_id))))throw new Error('Invalid history.adopted');
@@ -31,7 +32,7 @@ export function validateRequest(input,browse=false) {
   return {...input,filters,...(browse?{query:''}:{}),limit,catalog_version:CATALOG};
 }
 
-async function parseRequest(request,url,browse) {
+export async function readInput(request,url) {
   if(request.method==='POST'){
     if(!request.headers.get('content-type')?.includes('application/json'))throw new Error('POST requires application/json');
     const reader=request.body?.getReader();let size=0;const chunks=[];
@@ -39,7 +40,7 @@ async function parseRequest(request,url,browse) {
     try{for(;;){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>16384){await reader.cancel();throw new Error('Request body exceeds 16 KiB');}chunks.push(value);}}
     finally{reader.releaseLock();}
     const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
-    return validateRequest(JSON.parse(new TextDecoder().decode(bytes)),browse);
+    return JSON.parse(new TextDecoder().decode(bytes));
   }
   const input=Object.create(null);
   for(const [key,value] of url.searchParams){
@@ -47,13 +48,13 @@ async function parseRequest(request,url,browse) {
     if(Object.hasOwn(input,name))throw new Error('Duplicate request field: '+name);
     input[name]=['filters','history','project','preferences','unclassified'].includes(name)?JSON.parse(value):['limit','candidate_pool'].includes(name)?Number(value):value;
   }
-  return validateRequest(input,browse);
+  return input;
 }
 
 const cachedKey=(url,path)=>new Request(new URL('/_mga_cache/'+EXECUTION+'/'+CATALOG+'/'+path,url),{method:'GET'});
 function keep(context,key,response){context.waitUntil(caches.default.put(key,response).catch(()=>{}));}
 function resultHeaders(hit,timing){return {'Cache-Control':'no-store','X-MGA-Catalog':CATALOG,'X-MGA-Search':RANKING_VERSION,'X-MGA-Cache':hit,'Server-Timing':timing};}
-function projection(result){
+export function projection(result){
   const {asset_id,family_id,variant_id,title,selected_file,selected_source,preview,download,metadata_url,text_content,pinned,selected_science}=result;
   return {asset_id,family_id,variant_id,title,selected_file:Object.fromEntries(['sha256','format','structure','appearance','width','height','transparency','content_type'].filter(k=>k in selected_file).map(k=>[k,selected_file[k]])),selected_source,preview:{url:preview.url,sha256:preview.sha256},download,metadata_url,text_content,pinned,selected_science};
 }
@@ -76,12 +77,28 @@ export async function onRequest(context) {
   const browse=url.pathname==='/v1/browse';
   if(!browse&&url.pathname!=='/v1/search')return json({error:'not_found',documentation:'/agent'},404);
   if(request.method==='HEAD')return json({error:'method_not_allowed'},405);
-  let input,prepared;
-  try{input=await parseRequest(request,url,browse);prepared=await prepareWindowSearch(input);}
+  let input,prepared,subjectPage;
+  try{
+    input=validateRequest(await readInput(request,url),browse);
+    if(input.filters?.category!=null){
+      const {query,mode='explore',seed='default',project,filters,limit,cursor}=input;
+      prepared=await prepareWindowSearch({...input,cursor:undefined});
+      subjectPage=await selectPage({query,mode,seed,project,filters,limit,cursor},{legacy:true,db:env.DB});
+    }else prepared=await prepareWindowSearch(input);
+  }
   catch(error){return json({error:'invalid_request',message:error.message},400);}
 
   try{
     const {state}=prepared;
+    if(subjectPage){
+      const rows=await hydrate(subjectPage,env.DB,input.response_profile==='compact'?projection:null);
+      const item=subjectPage.items[0],matched=item.counts.results;
+      return json({results:item.results,next_cursor:item.cursors.results,bindings:{...state.bindings,subject_version:subjectPage.version},
+        query_plan:state.plan,diagnostics:{qualified_families:matched,no_match:!matched,scarcity:matched<input.limit,
+          unavailable_project_pins:[],acceptance:'not_established_by_search'},
+        service:{name:'MGA-resource',catalog_sha256:CATALOG,execution_version:subjectPage.version,cache:'bypass',
+          d1_rows_read:rows,d1_rows_written:0}},200,resultHeaders('BYPASS','subjects'));
+    }
     const cacheKey=cachedKey(url,['page',browse?'browse':'search',state.fingerprint,input.unclassified?'u':'all',state.offset,state.limit,input.response_profile||'full'].join('/'));
     const cached=await caches.default.match(cacheKey).catch(()=>null);
     if(cached){

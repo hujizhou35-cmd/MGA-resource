@@ -1,0 +1,388 @@
+{
+  "release": "43479028418",
+  "scope": "reused local previews only",
+  "selection_note": "When multiple release files had identical preview bytes, the last file in the release manifest supplied the source. Only the recorded file and preview pair was scored. No result is transferred to siblings.",
+  "post_fix_regression": {
+    "same_pairs_replayed": 39,
+    "agree_on_first_source_root": 31,
+    "unclear": 8,
+    "corrected_previous_differences": 7,
+    "independent_validation": false
+  },
+  "sample": {
+    "eligible_previews": 127,
+    "classifier_root_strata": 15,
+    "shown": 39,
+    "agree": 24,
+    "differ": 7,
+    "unclear": 8
+  },
+  "method": [
+    "Compared SHA-256 of PNG previews up to 1400000 bytes under three pre-existing local review folders against the release preview manifest. Excluded image pairs already present in the 51 scientific object overrides.",
+    "For each predicted root, sorted unique eligible preview digests and took up to three. Sorted selected digests globally. Displayed only a sequence number and the image before recording visual judgments. Then revealed title and predicted root.",
+    "Visual judgments are a developer spot check. The classifier author had previously seen metadata and the screenshot. This is not a held-out benchmark. Missing or visually ambiguous previews count as unclear. Other catalogue entries and unsampled classes were not evaluated.",
+    "Predictions in this file precede follow-up fixes. Disagreements were used in development, so reruns are regression checks, not independent blind measurements."
+  ],
+  "scope_exclusions": [
+    "The user's original organ screenshot informed development and was not included in the blind sample.",
+    "No asset transfer, unverified visual classification, or new style inference is implied by a root agreement."
+  ],
+  "source_folders": [
+    "build/appearance-real-review",
+    "build/component-resume-20261114",
+    "build/gap-review-final"
+  ],
+  "observations": [
+    {
+      "preview_sha256": "05f504153133287fa4e2081da0a19161c2777f463bed1b0b6eb35fe2291b6ad4",
+      "file_sha256": "a1fcc93ed9206b935082a003e881a6c579f94f3305e726fe7329031e98a2a660",
+      "title": "Plastic Syringe With Needle",
+      "leaf": "care_devices",
+      "predicted": "medical_devices",
+      "visual": "medical_devices",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "0bb6f7da41acf9c262f3d25070d096bb5bbe465f8c2c41deefa6f0862296a85a",
+      "file_sha256": "bc8799bf29c164dbe0d124f0067a589c71a484e3f8014ec1e7b0f763768617bb",
+      "title": "petri dish with bacteria yellow",
+      "leaf": "labware",
+      "predicted": "lab_equipment",
+      "visual": "lab_equipment",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "0cba5723580f1d33ee7922c454aed9a0553caa3edb0437af28caec08201f3569",
+      "file_sha256": "6695ceb553ba02c160dacb7ed1044d43ce941730858a9de5a40d577a90c6abc1",
+      "title": "Centrifuge",
+      "leaf": "instruments",
+      "predicted": "lab_equipment",
+      "visual": "lab_equipment",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "0d0d33030c86a7233fc484ca4122a4b8f2b3f9f45f114d03f301539ea460ea29",
+      "file_sha256": "dc9f70130454321c63c8cf6c69081942789268601e9150c788e71f04cad2a1f5",
+      "title": "culture flask filled lid",
+      "leaf": "labware",
+      "predicted": "lab_equipment",
+      "visual": "lab_equipment",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "0dd658ee248df688ba90f7cfd6571a92e54110edc2f34f08ab2e0f2ba40fb76e",
+      "file_sha256": "82cc3c34611f053816fafee92f1f1b7ac2ed274bb15c3ec90c664d86fdc5e6cc",
+      "title": "Person Traveller",
+      "leaf": "human_figures",
+      "predicted": "people",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "0e85edd6f086f4218141fff9509284c914e7d8a006e5444f318fb77489a13a82",
+      "file_sha256": "0b3cd07b7b0be349d4a3462f32c2cf7317d2ab783ccf53b7752e95f4aa2dc7cb",
+      "title": "Computer Screen",
+      "leaf": "informatics",
+      "predicted": "omics_data",
+      "visual": "omics_data",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "16018e9e947b9ad76bfb7c9cf497a4fccd2e27ce1bcccefef5bc44ba4c85131a",
+      "file_sha256": "731100ac0da032da263ea4210869ada12dfa99e422f27914cbfc35bc82fde9cb",
+      "title": "Young female teacher making a cross with arms",
+      "leaf": "body_parts",
+      "predicted": "tissues_vessels",
+      "visual": "people",
+      "result": "differ"
+    },
+    {
+      "preview_sha256": "19342a58d7fa41c0293f816d3f71a473ca9e44e24cbbc185add9c602fea20ce8",
+      "file_sha256": "006fd0f994104b6e72fce9501bf2277bfe255851a7ee729bc8dfb26cfc7c260f",
+      "title": "Computer Monitor with Microscopy Image",
+      "leaf": "informatics",
+      "predicted": "omics_data",
+      "visual": "omics_data",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "19d751a972c3f14ef9c97a13704e7ea22c68edce0c033539a68d39544c383c6c",
+      "file_sha256": "025629957d59f67e49fc419c5f8b2eef7ca6117a071aed1705e0adce375076bb",
+      "title": "Protein Squiggle",
+      "leaf": "proteins",
+      "predicted": "molecules",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "19dc6f9234bbb8c6084c6da9ebaff0e7f67d71039fca76eb5fb3883519fa2674",
+      "file_sha256": "d6663d332faecbf3d1216d9a69302731e56e36b03e8ad80ae85ca2c79adae2d6",
+      "title": "Axes",
+      "leaf": "symbols",
+      "predicted": "illustration",
+      "visual": "illustration",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "1c0e0c9ba9ae77ea3cc88988012cbf1a17de3182e2f796013ac0bf5ddc9ab245",
+      "file_sha256": "9970fcc0cd22aa2a56bb533b915ed18edbb9a1e74d64567361aedd0a7fd2de6c",
+      "title": "larva",
+      "leaf": "arthropods",
+      "predicted": "animals",
+      "visual": "animals",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "1c2d75c24eb6233cd66536527156b6439f14c629af6775468fcb2095522e7d64",
+      "file_sha256": "91982280dffd27611ff3954b3d7ca429ccc6ff20acaeba68fdb60330547a1f19",
+      "title": "Aged female teacher making a circle with arms",
+      "leaf": "body_parts",
+      "predicted": "tissues_vessels",
+      "visual": "people",
+      "result": "differ"
+    },
+    {
+      "preview_sha256": "1d68afc3d118485d3c19efccc64c2341d364ddd77af24c18f9e6ea35931a4c81",
+      "file_sha256": "c77f0d9e1d5e0bbfbaf7fd7c44700d8e386aad2d2a51b38654793e39f8e233a0",
+      "title": "Ultrasound examination",
+      "leaf": "clinical_imaging",
+      "predicted": "clinical_exams",
+      "visual": "clinical_exams",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "1e485ed1ed035ea8cb8d40863f31c5c1e61785fe3dc25f090c5cf4365d705535",
+      "file_sha256": "4745952e3f49cbb6c812a9c83b7a32fa66e0e8822879bb09f76e12bbde50abd4",
+      "title": "Bacteria: Trichormus: two membranes (Gram-)",
+      "leaf": "bacteria",
+      "predicted": "microbes",
+      "visual": "microbes",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "1e4fe6522e88210fcca6145ca73bc89dea9d85b55a9d6006038cb3752d21973b",
+      "file_sha256": "2c30b2e977c5bb17a34c6e0f45d0622c2f2328d35050c44bc1cb2879a451bdcc",
+      "title": "Person walking",
+      "leaf": "activities",
+      "predicted": "people",
+      "visual": "people",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "228687349243321ca0a073df74b96693da8164bc758f1e69aedc3a7095dfc773",
+      "file_sha256": "1014014a42ba287b7c999a6afef442866e452fe070e7ee2be566351c36385f93",
+      "title": "Short Hair Person 5",
+      "leaf": "human_figures",
+      "predicted": "people",
+      "visual": "people",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "22d2d6d1a215439050fe80886bbd4b1b28470aa48c1c181c778852f7a335bbb4",
+      "file_sha256": "b8387bea7d6335bd5736ce9c20f94b1cf1f49706b7f2be898904bb4c91f2afbe",
+      "title": "monkey with lever",
+      "leaf": "mammals",
+      "predicted": "animals",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "24c298bf249f3879e0579010dd107cd78f9cce15afaf6a9f2fcd97f13588acdc",
+      "file_sha256": "f13cac2a1b0f1358688d313a823b079132b774ef9c50ec754e214fd4c01699cb",
+      "title": "Glass Syringe Needle",
+      "leaf": "care_devices",
+      "predicted": "medical_devices",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "260348232dcc4b09c236d4b1e6fb113d3e7379e34e9408a1cc5b6852d1ee9ec1",
+      "file_sha256": "05c20d640c7f6ca0e324620090333cbe21ac4a48a418d71af6dfbeff6e919d09",
+      "title": "Plastic Syringe Pull",
+      "leaf": "care_devices",
+      "predicted": "medical_devices",
+      "visual": "medical_devices",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "28986c0d109c66a17ed43c4382fd804d54f5be3c7079fe903482678b60dba1cd",
+      "file_sha256": "99863804166bb5e5409f919b2223d1b23acb312883f9bfff129d670b1e73b707",
+      "title": "Desktop Centrifuge Male",
+      "leaf": "lab_procedures",
+      "predicted": "experimental_actions",
+      "visual": "experimental_actions",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "2c977fdab73f2d6fe4f429b8ce0736b6a940bb4ef126a1c10039a76c2235077c",
+      "file_sha256": "7ead5fa98dcd214cab7fdba7108de16c178b5bd48214bc513a8d8ee7b345ef17",
+      "title": "Yellow fever mosquito (Aedes aegypti) — silhouette",
+      "leaf": "arthropods",
+      "predicted": "animals",
+      "visual": "animals",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "2e9494cfc8541fc02584e513bf6e2d67e9e256ce820edc96daeb98fd031fe973",
+      "file_sha256": "deab20852c15b500a36843aaf0c0d5fc2d900e89aaba86e692ed2a9caf6d402d",
+      "title": "Brachypodium distachyon",
+      "leaf": "botany",
+      "predicted": "plants",
+      "visual": "plants",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "3269e47a82253aadd869010650fdb7c8fd277d16f63f238e847a18385df3b489",
+      "file_sha256": "fede3dc22235a8c8d8095b653d34e364ffe4a634a415b4eb76c185735ec50100",
+      "title": "Egg cell",
+      "leaf": "other_cells",
+      "predicted": "cells",
+      "visual": "cells",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "37dbed5389eb60a31c02c1ed50763c18a2de158d4d7e7693eb6c6d28bcb26899",
+      "file_sha256": "66e66c6fc8ec9a22fecd7cdd59d87a6e43730c1250dc496bc21704315db3be9d",
+      "title": "Young male teacher making a circle with arms",
+      "leaf": "body_parts",
+      "predicted": "tissues_vessels",
+      "visual": "people",
+      "result": "differ"
+    },
+    {
+      "preview_sha256": "37dd51545600a1b2fee029bb02ffedb79b0f10858306e8282cc1b589273fc6c9",
+      "file_sha256": "5647c2da7bbc28fe023d2d816dfc12e8ddde8bd193a8022be95d622799d2ef65",
+      "title": "Computer Monitor with Blank Screen",
+      "leaf": "informatics",
+      "predicted": "omics_data",
+      "visual": "omics_data",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "3bac98642b288a4b7d4370bc38a02f2591198696ca0af2f27ad4a587df09ed90",
+      "file_sha256": "6d8ef86303c1ed7d6395f059340d4ff5eb5728abd4c91236c706e295ddebc3ed",
+      "title": "Smooth muscle cell v2",
+      "leaf": "other_cells",
+      "predicted": "cells",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "3cf0047875d6ebda4b3db4b20a5f0328218c2a10f3cc2dc6db53c0a2873ca636",
+      "file_sha256": "06bcfb5618058c69a80bea75e0f87daf3dca5bc990d66d3b7711d8b5f8a5262d",
+      "title": "Animal cell 3D",
+      "leaf": "other_cells",
+      "predicted": "cells",
+      "visual": "cells",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "3d1acda52ce6ce715bd34919675efe32289f34d055ca7dd6a7220f4de4caccfa",
+      "file_sha256": "f545168bcda277bcac0f3eb3bf84333106ffee108cbd0581f976668a60302a9d",
+      "title": "4-5nt RNA",
+      "leaf": "nucleic_acids",
+      "predicted": "molecules",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "499cdd9994c4266af69a7ea03bc22155068dcc33c2d3367faefdb9a8cab5d9e2",
+      "file_sha256": "b4cbf5cb16e0b2d47c0e8d7571bd4b10dfb78c6d224d085691dbb090ed785f90",
+      "title": "DNA",
+      "leaf": "nucleic_acids",
+      "predicted": "molecules",
+      "visual": "molecules",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "5ab92ff62545057537a0a2faedd959d4c321365d5538caae6138c45be36143bf",
+      "file_sha256": "c0c764234ea46da94bde763dd0119f0a3df558db8790023db61d4d7d457db07a",
+      "title": "Examination scene (female)",
+      "leaf": "diagnostics",
+      "predicted": "clinical_exams",
+      "visual": "clinical_care",
+      "result": "differ"
+    },
+    {
+      "preview_sha256": "5e5710c024e0032f410830d1050ffa4912bf42e48329acd7dcc80b8165b541d0",
+      "file_sha256": "81e0d270ade318967bd23239e0277d5c5e232616c7d0db7e617f260ff2763f0a",
+      "title": "Blue LED",
+      "leaf": "unclassified",
+      "predicted": "unclassified",
+      "visual": "lab_equipment",
+      "result": "differ"
+    },
+    {
+      "preview_sha256": "68b5cc77d28e07e0df642f0b6993e55b47f64d4c8ec5bbac5b9ed2d5f73ff935",
+      "file_sha256": "b84ed6894706e88d21a8860b220d4ad7208678e1ead5bb4a8a787099c9aedf7f",
+      "title": "Tip link",
+      "leaf": "unclassified",
+      "predicted": "unclassified",
+      "visual": "organelles",
+      "result": "differ"
+    },
+    {
+      "preview_sha256": "6b72e8b52f7ac0e2816a3f79f761382866500205a122bd078da544e0a31ada2c",
+      "file_sha256": "a3d9bc31d63b736b39f28e48f60c27d1eb77a38a7853392cc15ce44137099eed",
+      "title": "Choanoflagellate (Salpingoeca rosetta) — fast swimmer — raster",
+      "leaf": "parasites",
+      "predicted": "microbes",
+      "visual": "microbes",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "ad5e16ee894b323e51b136e183c44423953a9b89e544b4fe129d4345a60b2401",
+      "file_sha256": "11f2129b25e42dd4210f93d998869480f614f54cb3be74b061b760f62147880c",
+      "title": "Arrow",
+      "leaf": "symbols",
+      "predicted": "illustration",
+      "visual": "illustration",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "b34482e1358cccb7c6881270f9db26fb2503bf588b50f243db08b6c93c02afce",
+      "file_sha256": "6db203817ff9df0b5a7ed1d7ac2f4724b5c98dd75d269fbf074093919ed3d8dc",
+      "title": "Dicot Seedling",
+      "leaf": "botany",
+      "predicted": "plants",
+      "visual": "plants",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "d136bf4b7b36982485938e13fa3604306ddf26d1ec1f4c1ff6206a7105299b48",
+      "file_sha256": "0d1a154b0746fc23519a5556a7b45e3c89c938816ab2411a23dac47807ea0a43",
+      "title": "Zea mays cartoon",
+      "leaf": "botany",
+      "predicted": "plants",
+      "visual": "plants",
+      "result": "agree"
+    },
+    {
+      "preview_sha256": "e10d947b8ff51962e1a4d824c138a52fa5d3a9698035d7ea0aefa497f020fac1",
+      "file_sha256": "e12c822fb7984e508a8404dfa4ab846ba293f98477422c4c20c86766cef8993c",
+      "title": "Zebrafish brain outline",
+      "leaf": "nervous",
+      "predicted": "organs",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "e392d73a7f8141238fffb3b73778855c1953b3cc8c4fbf4e8e0158096c90320f",
+      "file_sha256": "b228134b60fd8c42e1a63f45c98290b1f771e5c73ad4268d728fbb71c0268590",
+      "title": "Exclamation Point",
+      "leaf": "symbols",
+      "predicted": "illustration",
+      "visual": null,
+      "result": "unclear"
+    },
+    {
+      "preview_sha256": "f495e8345a6c254854aeb2f1bf1fd97ec734b284fe9818596e8f547e1e2ac3ac",
+      "file_sha256": "4ca41ad7394badd2ff1c4c7ca3fefdccc70b69ddbe9057e36a14866fb01f2e23",
+      "title": "Examination scene (male)",
+      "leaf": "diagnostics",
+      "predicted": "clinical_exams",
+      "visual": "clinical_care",
+      "result": "differ"
+    }
+  ]
+}

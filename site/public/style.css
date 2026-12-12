@@ -1,4 +1,14 @@
 @charset "UTF-8";
+.project-credit {display:flex;align-items:baseline;flex-wrap:wrap;gap:.18rem .48rem;color:var(--muted);font:500 .86rem/1.5 system-ui,sans-serif}
+.project-credit a,.project-credit strong {color:var(--accent);font-weight:690;text-decoration:none}
+.project-credit a:is(:hover,:focus-visible) {text-decoration:underline}
+.project-credit .institution {border-left:1px solid var(--line);padding-left:.54rem;line-height:1.15}
+.desk-head .project-credit {flex-basis:100%;order:1;margin-top:-.28rem}
+.heading .project-credit {margin-top:.5rem}
+.docs .project-credit {margin:0 0 1.2rem}
+@media(max-width:760px){.desk-head .project-credit {order:0;margin:0}}
+@media(max-width:425px){.project-credit{font-size:.78rem;column-gap:.36rem}}
+@media(max-width:359px){.project-credit .institution{border:0;flex-basis:100%;padding-left:0}}
 :root{--bg:#edf3f7;--surface:#fff;--ink:#17364a;--muted:#4d6473;--accent:#087582;--pale:#dfeef0;--line:#c8d9e2;--focus:#9a5900;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}button,input,select{font:inherit}button,select,input{max-width:100%}button{cursor:pointer;color:white;background:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:.53rem .76rem}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.92)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.quiet{background:var(--surface);color:var(--accent);border-color:var(--line)}.skip{position:absolute;left:1rem;top:-8rem;background:white;padding:.5rem}.skip:focus{top:1rem;z-index:5}
 .top{width:min(100%,1540px);margin:auto;padding:18px clamp(16px,4vw,50px);display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line)}.brand{font:bold 26px Georgia,serif;color:var(--ink);text-decoration:none;line-height:1.15}.brand small{display:block;font:12px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}nav,.row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}nav{font-size:.89rem}nav a[aria-current]{font-weight:700}footer.top{justify-content:flex-start;border:0;border-top:1px solid var(--line);margin-top:36px;font-size:.83rem}
