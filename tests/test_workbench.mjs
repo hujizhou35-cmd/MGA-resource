@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {prepareWindowSearch,finishWindowSearch} from '../mga_resources/search-core.mjs';
 import {optimizeSQL} from '../site/lib/sql-adapter.mjs';
-import {newProject,importProject,requestContext} from '../site/public/project.js';
+import {newProject,importProject,requestContext,prioritizeLocal} from '../site/public/project.js';
 import {validateRequest,onRequest} from '../site/functions/v1/[[path]].js';
 
 test('physical SQL preserves accepted variant selection, counts and cursors',async()=>{
@@ -47,12 +47,15 @@ test('project export preserves seeds and only explicit uses enter cross-project 
   const x={family_id:'family',asset_id:'asset',file_sha256:'a'.repeat(64),download:{sha256:'a'.repeat(64)}};
   first.saved.push(x);first.selected.push(x);
   assert.notEqual(first.seed,second.seed);
-  assert.equal(requestContext(second,[first,second],'explore').history.adopted.length,0);
+  const rows=[x,{family_id:'other'}];
+  assert.deepEqual(prioritizeLocal(rows,second,[first,second]),rows);
   first.adopted.push(x);first.round=2;
   const imported=importProject(JSON.parse(JSON.stringify(first)));
   assert.equal(requestContext(imported,[first,second],'design').seed,first.seed+'-2');
-  assert.deepEqual(requestContext(second,[imported,second],'explore').history.adopted,[{family_id:'family',status:'adopted'}]);
-  assert.equal(requestContext(imported,[first,second],'explore').history.adopted.length,0);
+  assert.equal(JSON.stringify(requestContext(second,[imported,second],'explore')).includes('adopted'),false);
+  assert.deepEqual(prioritizeLocal(rows,second,[imported,second]),[rows[1],x]);
+  assert.deepEqual(prioritizeLocal(rows,imported,[first,second]),rows);
+  assert.equal(prioritizeLocal([{...x,pinned:true},rows[1]],second,[imported,second])[0].family_id,x.family_id);
   assert.throws(()=>importProject({...first,selected:[{...x,asset_id:'../../example'}]}));
 });
 

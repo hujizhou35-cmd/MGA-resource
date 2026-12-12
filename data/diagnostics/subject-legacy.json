@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "Local regression of /v1/search and focused category checks. No production calls or downloads.",
+  "baseline": {
+    "accepted_replay": 43481252923,
+    "raw_results_sha256": "e4364869d611f2411740c7317241c1078201f3d10919276ddc90c0a995054988",
+    "queries": 142,
+    "category_queries": 0,
+    "unclassified_queries": 0,
+    "expected_nonempty": 142,
+    "expected_results": 952
+  },
+  "historical_responses": {
+    "command": "node scripts/check_subject_legacy.mjs --archive",
+    "mode": "historical_responses_only",
+    "runs": [
+      43489852220,
+      43490804868,
+      43491848540
+    ],
+    "checked": 142,
+    "nonempty": 142,
+    "results": 952,
+    "same_family_order": 142,
+    "same_file_order": 142,
+    "passed": 142,
+    "failures": [],
+    "comparison": "Archived 3.5.3 responses against accepted results including file identity, source, scientific review evidence, order, bindings and cursor."
+  },
+  "same_index": {
+    "command": "node scripts/check_subject_legacy.mjs --compare",
+    "prior_adapter": "c6afe44f15cca343a7e9142fd155d694e137d10c",
+    "ranking_version": "shared-search-3.4.3",
+    "catalog_version": "5c90306415ce5e7f36e875c7f57b19a91930aacfeeaeecdf9ad7662770f9a3fe",
+    "checked": 142,
+    "both_http_200": 142,
+    "identical_response_bodies": 142,
+    "nonempty_each": 114,
+    "results_each": 825,
+    "failures": []
+  },
+  "cross_index": {
+    "comparison": "Historical local 3.4.3 snapshot against the accepted 3.5.3 evidence. These discrepancies were already present with the prior adapter.",
+    "checked": 142,
+    "same_family_order": 95,
+    "same_file_order": 95,
+    "matched_all_fields": 55,
+    "identity_differences": 87,
+    "cursor_differences": 4,
+    "binding_differences": 0
+  },
+  "separate_category_checks": {
+    "type": "Local handler calls using the 3.4.3 snapshot and the new subject index",
+    "seed_for_organs": "v1-smoke",
+    "organs_browse": {
+      "status": [
+        200,
+        200
+      ],
+      "limit": 12,
+      "distinct_families_across_two_pages": 24
+    },
+    "organs_lung": {
+      "status": 200,
+      "limit": 4,
+      "returned": 4
+    },
+    "organs_astrocyte": {
+      "status": 200,
+      "returned": 0
+    },
+    "unclassified": {
+      "status": 200,
+      "limit": 3,
+      "returned": 3
+    },
+    "clinical_workflow_alias": {
+      "status": 200,
+      "limit": 4,
+      "returned": 4
+    },
+    "invalid_category": 400,
+    "changed_category_with_previous_cursor": 400
+  },
+  "limitations": [
+    "The 142 frozen requests contain no category or unclassified filter. Their parity only covers the ordinary search path.",
+    "The local snapshot has 28 empty queries on both adapters. The 142 nonempty results in the archived responses describe a different index.",
+    "These checks neither rerun the production index nor establish visual correctness or new scientific acceptance."
+  ]
+}

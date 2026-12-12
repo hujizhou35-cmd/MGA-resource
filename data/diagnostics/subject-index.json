@@ -1,0 +1,974 @@
+{
+  "by_evidence": {
+    "cell collection": 1,
+    "equipment collection": 39,
+    "matching file provenance": 13,
+    "missing title": 3,
+    "organ title": 388,
+    "pending subject review": 151,
+    "provider category": 2370,
+    "provider subject tag": 3049,
+    "reviewed file and preview": 54,
+    "species title": 711,
+    "subject phrase": 3415,
+    "title": 9935
+  },
+  "catalog_sha256": "f3f869f4ed24e4582ff26c46fabb64a1e68593d2a731eff66e728ec6b280f377",
+  "categories": [
+    {
+      "en": "Animals",
+      "families": 1208,
+      "id": "animals",
+      "parent": null,
+      "zh": "动物"
+    },
+    {
+      "en": "Rodents",
+      "families": 183,
+      "id": "rodents",
+      "parent": "animals",
+      "zh": "啮齿动物"
+    },
+    {
+      "en": "Other mammals",
+      "families": 184,
+      "id": "mammals",
+      "parent": "animals",
+      "zh": "其他哺乳动物"
+    },
+    {
+      "en": "Birds",
+      "families": 69,
+      "id": "birds",
+      "parent": "animals",
+      "zh": "鸟类"
+    },
+    {
+      "en": "Fish",
+      "families": 92,
+      "id": "fish",
+      "parent": "animals",
+      "zh": "鱼类"
+    },
+    {
+      "en": "Amphibians and reptiles",
+      "families": 35,
+      "id": "herpetofauna",
+      "parent": "animals",
+      "zh": "两栖和爬行动物"
+    },
+    {
+      "en": "Arthropods",
+      "families": 497,
+      "id": "arthropods",
+      "parent": "animals",
+      "zh": "节肢动物"
+    },
+    {
+      "en": "Other animals",
+      "families": 148,
+      "id": "other_animals",
+      "parent": "animals",
+      "zh": "其他动物"
+    },
+    {
+      "en": "Plants & algae",
+      "families": 266,
+      "id": "plants",
+      "parent": null,
+      "zh": "植物与藻类"
+    },
+    {
+      "en": "Plants",
+      "families": 237,
+      "id": "botany",
+      "parent": "plants",
+      "zh": "植物"
+    },
+    {
+      "en": "Algae",
+      "families": 29,
+      "id": "algae",
+      "parent": "plants",
+      "zh": "藻类"
+    },
+    {
+      "en": "People",
+      "families": 440,
+      "id": "people",
+      "parent": null,
+      "zh": "人物"
+    },
+    {
+      "en": "Health and research workers",
+      "families": 35,
+      "id": "staff",
+      "parent": "people",
+      "zh": "医护与研究人员"
+    },
+    {
+      "en": "People and groups",
+      "families": 389,
+      "id": "human_figures",
+      "parent": "people",
+      "zh": "人物与人群"
+    },
+    {
+      "en": "Activities",
+      "families": 16,
+      "id": "activities",
+      "parent": "people",
+      "zh": "日常活动"
+    },
+    {
+      "en": "Organs",
+      "families": 249,
+      "id": "organs",
+      "parent": null,
+      "zh": "器官"
+    },
+    {
+      "en": "Heart",
+      "families": 22,
+      "id": "cardiac",
+      "parent": "organs",
+      "zh": "心脏"
+    },
+    {
+      "en": "Respiratory organs",
+      "families": 19,
+      "id": "respiratory",
+      "parent": "organs",
+      "zh": "呼吸器官"
+    },
+    {
+      "en": "Digestive organs",
+      "families": 56,
+      "id": "digestive",
+      "parent": "organs",
+      "zh": "消化器官"
+    },
+    {
+      "en": "Urinary organs",
+      "families": 13,
+      "id": "urinary",
+      "parent": "organs",
+      "zh": "泌尿器官"
+    },
+    {
+      "en": "Brain and spinal cord",
+      "families": 71,
+      "id": "nervous",
+      "parent": "organs",
+      "zh": "脑与脊髓"
+    },
+    {
+      "en": "Sense organs",
+      "families": 33,
+      "id": "sensory",
+      "parent": "organs",
+      "zh": "感觉器官"
+    },
+    {
+      "en": "Endocrine organs",
+      "families": 8,
+      "id": "endocrine",
+      "parent": "organs",
+      "zh": "内分泌器官"
+    },
+    {
+      "en": "Reproductive organs",
+      "families": 12,
+      "id": "reproductive",
+      "parent": "organs",
+      "zh": "生殖器官"
+    },
+    {
+      "en": "Immune organs",
+      "families": 15,
+      "id": "immune_organs",
+      "parent": "organs",
+      "zh": "免疫器官"
+    },
+    {
+      "en": "Tissues, vessels & body parts",
+      "families": 570,
+      "id": "tissues_vessels",
+      "parent": null,
+      "zh": "组织、血管与身体部位"
+    },
+    {
+      "en": "Blood and lymph vessels",
+      "families": 79,
+      "id": "vessels",
+      "parent": "tissues_vessels",
+      "zh": "血管与淋巴管"
+    },
+    {
+      "en": "Bones and muscles",
+      "families": 148,
+      "id": "musculoskeletal",
+      "parent": "tissues_vessels",
+      "zh": "骨骼与肌肉"
+    },
+    {
+      "en": "Tissues",
+      "families": 167,
+      "id": "tissues",
+      "parent": "tissues_vessels",
+      "zh": "组织"
+    },
+    {
+      "en": "Body parts and systems",
+      "families": 176,
+      "id": "body_parts",
+      "parent": "tissues_vessels",
+      "zh": "身体部位与解剖系统"
+    },
+    {
+      "en": "Cells",
+      "families": 646,
+      "id": "cells",
+      "parent": null,
+      "zh": "细胞"
+    },
+    {
+      "en": "Immune cells",
+      "families": 161,
+      "id": "immune_cells",
+      "parent": "cells",
+      "zh": "免疫细胞"
+    },
+    {
+      "en": "Other blood cells",
+      "families": 61,
+      "id": "blood_cells",
+      "parent": "cells",
+      "zh": "其他血细胞"
+    },
+    {
+      "en": "Neurons and glia",
+      "families": 58,
+      "id": "neural_cells",
+      "parent": "cells",
+      "zh": "神经细胞与胶质细胞"
+    },
+    {
+      "en": "Tumor cells",
+      "families": 9,
+      "id": "tumor_cells",
+      "parent": "cells",
+      "zh": "肿瘤细胞"
+    },
+    {
+      "en": "Cell lines",
+      "families": 9,
+      "id": "cell_lines",
+      "parent": "cells",
+      "zh": "细胞系"
+    },
+    {
+      "en": "Other cells",
+      "families": 348,
+      "id": "other_cells",
+      "parent": "cells",
+      "zh": "其他细胞"
+    },
+    {
+      "en": "Cell structures",
+      "families": 264,
+      "id": "organelles",
+      "parent": null,
+      "zh": "细胞结构"
+    },
+    {
+      "en": "Organelles and nuclei",
+      "families": 62,
+      "id": "compartments",
+      "parent": "organelles",
+      "zh": "细胞器与细胞核"
+    },
+    {
+      "en": "Membranes and vesicles",
+      "families": 104,
+      "id": "membranes",
+      "parent": "organelles",
+      "zh": "膜与囊泡"
+    },
+    {
+      "en": "Other subcellular structures",
+      "families": 98,
+      "id": "subcellular",
+      "parent": "organelles",
+      "zh": "其他亚细胞结构"
+    },
+    {
+      "en": "Molecules",
+      "families": 1454,
+      "id": "molecules",
+      "parent": null,
+      "zh": "分子"
+    },
+    {
+      "en": "Nucleic acids and genetic material",
+      "families": 368,
+      "id": "nucleic_acids",
+      "parent": "molecules",
+      "zh": "核酸与遗传物质"
+    },
+    {
+      "en": "Proteins and peptides",
+      "families": 502,
+      "id": "proteins",
+      "parent": "molecules",
+      "zh": "蛋白质与肽"
+    },
+    {
+      "en": "Receptors and transporters",
+      "families": 375,
+      "id": "receptors",
+      "parent": "molecules",
+      "zh": "受体与转运蛋白"
+    },
+    {
+      "en": "Compounds and small molecules",
+      "families": 209,
+      "id": "chemicals",
+      "parent": "molecules",
+      "zh": "化合物与小分子"
+    },
+    {
+      "en": "Microbes & parasites",
+      "families": 396,
+      "id": "microbes",
+      "parent": null,
+      "zh": "微生物与寄生虫"
+    },
+    {
+      "en": "Bacteria and archaea",
+      "families": 59,
+      "id": "bacteria",
+      "parent": "microbes",
+      "zh": "细菌与古菌"
+    },
+    {
+      "en": "Viruses",
+      "families": 104,
+      "id": "viruses",
+      "parent": "microbes",
+      "zh": "病毒"
+    },
+    {
+      "en": "Fungi",
+      "families": 31,
+      "id": "fungi",
+      "parent": "microbes",
+      "zh": "真菌"
+    },
+    {
+      "en": "Parasites and protists",
+      "families": 137,
+      "id": "parasites",
+      "parent": "microbes",
+      "zh": "寄生虫与原生生物"
+    },
+    {
+      "en": "Other microbes",
+      "families": 65,
+      "id": "other_microbes",
+      "parent": "microbes",
+      "zh": "其他微生物"
+    },
+    {
+      "en": "Physiology & development",
+      "families": 115,
+      "id": "processes",
+      "parent": null,
+      "zh": "生理与发育过程"
+    },
+    {
+      "en": "Embryos and development",
+      "families": 70,
+      "id": "development",
+      "parent": "processes",
+      "zh": "胚胎与发育"
+    },
+    {
+      "en": "Physiological processes",
+      "families": 23,
+      "id": "physiology",
+      "parent": "processes",
+      "zh": "生理过程"
+    },
+    {
+      "en": "Cellular and molecular processes",
+      "families": 22,
+      "id": "cell_processes",
+      "parent": "processes",
+      "zh": "细胞与分子过程"
+    },
+    {
+      "en": "Lab equipment",
+      "families": 742,
+      "id": "lab_equipment",
+      "parent": null,
+      "zh": "实验设备与耗材"
+    },
+    {
+      "en": "Instruments",
+      "families": 437,
+      "id": "instruments",
+      "parent": "lab_equipment",
+      "zh": "实验仪器"
+    },
+    {
+      "en": "Labware and supplies",
+      "families": 305,
+      "id": "labware",
+      "parent": "lab_equipment",
+      "zh": "实验器皿与耗材"
+    },
+    {
+      "en": "Experimental actions",
+      "families": 121,
+      "id": "experimental_actions",
+      "parent": null,
+      "zh": "实验操作"
+    },
+    {
+      "en": "Animal procedures",
+      "families": 49,
+      "id": "animal_procedures",
+      "parent": "experimental_actions",
+      "zh": "动物实验操作"
+    },
+    {
+      "en": "Lab procedures",
+      "families": 72,
+      "id": "lab_procedures",
+      "parent": "experimental_actions",
+      "zh": "实验流程"
+    },
+    {
+      "en": "Clinical examinations",
+      "families": 60,
+      "id": "clinical_exams",
+      "parent": null,
+      "zh": "临床检查"
+    },
+    {
+      "en": "Tests and examinations",
+      "families": 48,
+      "id": "diagnostics",
+      "parent": "clinical_exams",
+      "zh": "检查与检测"
+    },
+    {
+      "en": "Medical imaging",
+      "families": 12,
+      "id": "clinical_imaging",
+      "parent": "clinical_exams",
+      "zh": "医学影像"
+    },
+    {
+      "en": "Medical devices",
+      "families": 130,
+      "id": "medical_devices",
+      "parent": null,
+      "zh": "医疗器械与防护"
+    },
+    {
+      "en": "Medical equipment",
+      "families": 111,
+      "id": "care_devices",
+      "parent": "medical_devices",
+      "zh": "医用设备"
+    },
+    {
+      "en": "Protective equipment",
+      "families": 19,
+      "id": "ppe",
+      "parent": "medical_devices",
+      "zh": "防护用品"
+    },
+    {
+      "en": "Specimens",
+      "families": 9,
+      "id": "samples",
+      "parent": null,
+      "zh": "样本"
+    },
+    {
+      "en": "Fluid specimens",
+      "families": 9,
+      "id": "fluid_samples",
+      "parent": "samples",
+      "zh": "体液样本"
+    },
+    {
+      "en": "Other specimens",
+      "families": 0,
+      "id": "other_samples",
+      "parent": "samples",
+      "zh": "其他标本"
+    },
+    {
+      "en": "Clinical care",
+      "families": 295,
+      "id": "clinical_care",
+      "parent": null,
+      "zh": "临床与健康"
+    },
+    {
+      "en": "Treatment and care",
+      "families": 19,
+      "id": "treatments",
+      "parent": "clinical_care",
+      "zh": "治疗与护理"
+    },
+    {
+      "en": "Medicines and contraceptives",
+      "families": 72,
+      "id": "medication",
+      "parent": "clinical_care",
+      "zh": "药品与避孕用品"
+    },
+    {
+      "en": "Conditions and symptoms",
+      "families": 117,
+      "id": "conditions",
+      "parent": "clinical_care",
+      "zh": "症状与疾病"
+    },
+    {
+      "en": "Tumors and lesions",
+      "families": 37,
+      "id": "tumors",
+      "parent": "clinical_care",
+      "zh": "肿瘤与病灶"
+    },
+    {
+      "en": "Services and specialties",
+      "families": 50,
+      "id": "health_services",
+      "parent": "clinical_care",
+      "zh": "医疗服务与专科"
+    },
+    {
+      "en": "Omics & data",
+      "families": 134,
+      "id": "omics_data",
+      "parent": null,
+      "zh": "组学与数据"
+    },
+    {
+      "en": "Charts and plots",
+      "families": 30,
+      "id": "plots",
+      "parent": "omics_data",
+      "zh": "图表与数据可视化"
+    },
+    {
+      "en": "Computing and omics",
+      "families": 104,
+      "id": "informatics",
+      "parent": "omics_data",
+      "zh": "计算与组学"
+    },
+    {
+      "en": "Diagrams & settings",
+      "families": 658,
+      "id": "illustration",
+      "parent": null,
+      "zh": "图示与场景"
+    },
+    {
+      "en": "Signs and typography",
+      "families": 413,
+      "id": "symbols",
+      "parent": "illustration",
+      "zh": "符号与文字"
+    },
+    {
+      "en": "Places and transport",
+      "families": 40,
+      "id": "settings",
+      "parent": "illustration",
+      "zh": "场景、建筑与交通"
+    },
+    {
+      "en": "Everyday objects",
+      "families": 162,
+      "id": "objects",
+      "parent": "illustration",
+      "zh": "日常物品"
+    },
+    {
+      "en": "Food and nutrition",
+      "families": 43,
+      "id": "food",
+      "parent": "illustration",
+      "zh": "食物与营养"
+    },
+    {
+      "en": "Pending review",
+      "families": 81,
+      "id": "unclassified",
+      "parent": null,
+      "zh": "待核实"
+    }
+  ],
+  "facet_snapshot_sha256": "8ece5cdedcb50492528ef76d4944213a2f995464b31a35b636383f987d6bafc7",
+  "families": 7838,
+  "family_changes": {
+    "animals": {
+      "added": 521,
+      "after": 1208,
+      "before": 910,
+      "removed": 223
+    },
+    "cells": {
+      "added": 97,
+      "after": 646,
+      "before": 1492,
+      "removed": 943
+    },
+    "clinical_care": {
+      "added": 295,
+      "after": 295,
+      "before": 0,
+      "removed": 0
+    },
+    "clinical_exams": {
+      "added": 60,
+      "after": 60,
+      "before": 0,
+      "removed": 0
+    },
+    "clinical_workflow": {
+      "added": 0,
+      "after": 0,
+      "before": 215,
+      "removed": 215
+    },
+    "experimental_actions": {
+      "added": 57,
+      "after": 121,
+      "before": 338,
+      "removed": 274
+    },
+    "illustration": {
+      "added": 658,
+      "after": 658,
+      "before": 0,
+      "removed": 0
+    },
+    "lab_equipment": {
+      "added": 101,
+      "after": 742,
+      "before": 876,
+      "removed": 235
+    },
+    "medical_devices": {
+      "added": 130,
+      "after": 130,
+      "before": 0,
+      "removed": 0
+    },
+    "microbes": {
+      "added": 179,
+      "after": 396,
+      "before": 372,
+      "removed": 155
+    },
+    "molecules": {
+      "added": 316,
+      "after": 1454,
+      "before": 1282,
+      "removed": 144
+    },
+    "omics_data": {
+      "added": 20,
+      "after": 134,
+      "before": 328,
+      "removed": 214
+    },
+    "organelles": {
+      "added": 163,
+      "after": 264,
+      "before": 203,
+      "removed": 102
+    },
+    "organs": {
+      "added": 36,
+      "after": 249,
+      "before": 502,
+      "removed": 289
+    },
+    "people": {
+      "added": 217,
+      "after": 440,
+      "before": 545,
+      "removed": 322
+    },
+    "plants": {
+      "added": 266,
+      "after": 266,
+      "before": 0,
+      "removed": 0
+    },
+    "processes": {
+      "added": 115,
+      "after": 115,
+      "before": 0,
+      "removed": 0
+    },
+    "samples": {
+      "added": 9,
+      "after": 9,
+      "before": 0,
+      "removed": 0
+    },
+    "tissues_vessels": {
+      "added": 373,
+      "after": 570,
+      "before": 310,
+      "removed": 113
+    },
+    "unclassified": {
+      "added": 16,
+      "after": 81,
+      "before": 2517,
+      "removed": 2452
+    }
+  },
+  "groups": 8245,
+  "gzip_bytes": 657936,
+  "index_sha256": "6bd984ffd32cdab089e4696f83f06232aa45b6aa3b0cf47e593885e16c7bf02c",
+  "manifest_sha256": "48dd557eeb5c20cea2eb553072ef2401d0055a18b45befa440e7f44087ad9fb3",
+  "originals": 19473,
+  "style_variants": {
+    "detailed": 271,
+    "flat": 1546,
+    "line": 1201,
+    "silhouette": 567,
+    "unknown": 16544
+  },
+  "variant_transitions": {
+    "animals": {
+      "animals": 1062,
+      "cells": 32,
+      "clinical_care": 4,
+      "experimental_actions": 56,
+      "illustration": 8,
+      "lab_equipment": 30,
+      "medical_devices": 15,
+      "microbes": 5,
+      "molecules": 1,
+      "organs": 56,
+      "people": 12,
+      "plants": 3,
+      "processes": 58,
+      "tissues_vessels": 56,
+      "unclassified": 4
+    },
+    "cells": {
+      "animals": 104,
+      "cells": 2324,
+      "clinical_care": 4,
+      "clinical_exams": 6,
+      "experimental_actions": 30,
+      "illustration": 14,
+      "lab_equipment": 338,
+      "medical_devices": 37,
+      "microbes": 377,
+      "molecules": 911,
+      "omics_data": 97,
+      "organelles": 321,
+      "organs": 38,
+      "people": 34,
+      "plants": 42,
+      "processes": 105,
+      "tissues_vessels": 453,
+      "unclassified": 5
+    },
+    "clinical_workflow": {
+      "animals": 2,
+      "clinical_care": 49,
+      "clinical_exams": 68,
+      "illustration": 106,
+      "lab_equipment": 20,
+      "medical_devices": 28,
+      "microbes": 18,
+      "omics_data": 1,
+      "people": 176,
+      "samples": 4,
+      "tissues_vessels": 24
+    },
+    "experimental_actions": {
+      "animals": 3,
+      "cells": 75,
+      "clinical_care": 3,
+      "clinical_exams": 2,
+      "experimental_actions": 95,
+      "illustration": 10,
+      "lab_equipment": 305,
+      "medical_devices": 19,
+      "microbes": 4,
+      "molecules": 59,
+      "omics_data": 24,
+      "people": 16,
+      "processes": 14,
+      "tissues_vessels": 67,
+      "unclassified": 4
+    },
+    "lab_equipment": {
+      "animals": 4,
+      "cells": 81,
+      "clinical_care": 9,
+      "clinical_exams": 5,
+      "experimental_actions": 98,
+      "illustration": 24,
+      "lab_equipment": 1351,
+      "medical_devices": 111,
+      "microbes": 5,
+      "molecules": 59,
+      "omics_data": 196,
+      "organelles": 15,
+      "people": 20,
+      "plants": 7,
+      "processes": 2,
+      "samples": 4,
+      "tissues_vessels": 8
+    },
+    "microbes": {
+      "animals": 6,
+      "cells": 49,
+      "clinical_care": 50,
+      "experimental_actions": 8,
+      "illustration": 46,
+      "lab_equipment": 68,
+      "medical_devices": 8,
+      "microbes": 1040,
+      "molecules": 190,
+      "omics_data": 2,
+      "organelles": 9,
+      "people": 2,
+      "plants": 12
+    },
+    "molecules": {
+      "cells": 4,
+      "clinical_care": 26,
+      "experimental_actions": 10,
+      "illustration": 10,
+      "lab_equipment": 61,
+      "medical_devices": 4,
+      "microbes": 394,
+      "molecules": 3433,
+      "omics_data": 45,
+      "organelles": 44,
+      "plants": 2,
+      "unclassified": 11
+    },
+    "omics_data": {
+      "cells": 1,
+      "clinical_care": 2,
+      "experimental_actions": 21,
+      "illustration": 48,
+      "lab_equipment": 71,
+      "microbes": 3,
+      "molecules": 190,
+      "omics_data": 399,
+      "organelles": 1,
+      "people": 16,
+      "processes": 4,
+      "tissues_vessels": 54,
+      "unclassified": 26
+    },
+    "organelles": {
+      "cells": 36,
+      "molecules": 132,
+      "organelles": 219,
+      "people": 4,
+      "processes": 4,
+      "tissues_vessels": 21
+    },
+    "organs": {
+      "animals": 66,
+      "cells": 321,
+      "clinical_care": 97,
+      "clinical_exams": 30,
+      "experimental_actions": 6,
+      "illustration": 36,
+      "lab_equipment": 10,
+      "medical_devices": 31,
+      "microbes": 8,
+      "molecules": 1,
+      "organs": 340,
+      "people": 507,
+      "processes": 5,
+      "samples": 2,
+      "tissues_vessels": 233
+    },
+    "people": {
+      "animals": 69,
+      "cells": 6,
+      "clinical_care": 108,
+      "clinical_exams": 10,
+      "experimental_actions": 14,
+      "illustration": 80,
+      "lab_equipment": 24,
+      "medical_devices": 33,
+      "microbes": 14,
+      "molecules": 16,
+      "omics_data": 28,
+      "organelles": 12,
+      "organs": 81,
+      "people": 924,
+      "processes": 1,
+      "samples": 5,
+      "tissues_vessels": 325
+    },
+    "tissues_vessels": {
+      "animals": 28,
+      "cells": 403,
+      "clinical_care": 10,
+      "clinical_exams": 8,
+      "illustration": 4,
+      "lab_equipment": 3,
+      "medical_devices": 2,
+      "microbes": 1,
+      "molecules": 32,
+      "organelles": 1,
+      "organs": 24,
+      "people": 14,
+      "plants": 12,
+      "processes": 5,
+      "samples": 8,
+      "tissues_vessels": 505
+    },
+    "unclassified": {
+      "animals": 1677,
+      "cells": 93,
+      "clinical_care": 306,
+      "clinical_exams": 14,
+      "experimental_actions": 67,
+      "illustration": 1377,
+      "lab_equipment": 81,
+      "medical_devices": 172,
+      "microbes": 295,
+      "molecules": 215,
+      "omics_data": 3,
+      "organelles": 3,
+      "organs": 20,
+      "people": 237,
+      "plants": 471,
+      "processes": 72,
+      "samples": 4,
+      "tissues_vessels": 205,
+      "unclassified": 108
+    }
+  },
+  "variants": 20129,
+  "version": "subjects-2.86847c1b1ddf6f59"
+}

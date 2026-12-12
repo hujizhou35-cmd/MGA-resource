@@ -1,1 +1,2071 @@
-{"openapi":"3.1.0","info":{"title":"MGA-resource · mainly-for-agent","version":"1.1.0","description":"Free medical illustration components. Exact filter values are in /catalog-info.json. Keep per-file attribution."},"servers":[{"url":"https://mga-resource-mainly-for-agent.pages.dev"}],"paths":{"/v1/search":{"get":{"operationId":"searchComponents","parameters":[{"name":"q","in":"query","required":true,"schema":{"type":"string","minLength":1,"maxLength":512}},{"name":"filters","in":"query","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Filters"}}}},{"name":"preferences","in":"query","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Filters"}}}},{"name":"project","in":"query","content":{"application/json":{"schema":{"type":"object","properties":{"style":{"$ref":"#/components/schemas/Filters"},"selected":{"type":"array","items":{"$ref":"#/components/schemas/Pin"}}},"required":[],"additionalProperties":false}}}},{"name":"history","in":"query","content":{"application/json":{"schema":{"type":"object","properties":{"adopted":{"type":"array","items":{"type":"object","properties":{"family_id":{"type":"string"},"status":{"type":"string"},"file_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"required":["family_id","status"],"additionalProperties":true}}},"required":[],"additionalProperties":true}}}},{"name":"mode","in":"query","schema":{"type":"string","enum":["explore","design","exact"]}},{"name":"seed","in":"query","schema":{"type":"string","maxLength":256}},{"name":"cursor","in":"query","schema":{"type":"string","maxLength":256}},{"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":20}},{"name":"candidate_pool","in":"query","schema":{"type":"integer","minimum":50,"maximum":100}},{"name":"response_profile","in":"query","schema":{"type":"string","enum":["full","compact"]}},{"name":"unclassified","in":"query","schema":{"type":"boolean","description":"Only families without any category. Conflicts with filters.category."}}],"responses":{"200":{"description":"Matching exact files or an empty result","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SearchPage"}}}},"400":{"description":"Invalid input or cursor","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}},"503":{"description":"Temporarily unavailable","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}},"headers":{"Retry-After":{"schema":{"type":"string"}}}}}},"post":{"operationId":"searchStructuredComponents","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/SearchRequest"}}}},"responses":{"200":{"description":"Matching exact files or an empty result","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SearchPage"}}}},"400":{"description":"Invalid input or cursor","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}},"503":{"description":"Temporarily unavailable","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}},"headers":{"Retry-After":{"schema":{"type":"string"}}}}}}},"/v1/browse":{"get":{"operationId":"browseComponents","parameters":[{"name":"filters","in":"query","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Filters"}}}},{"name":"preferences","in":"query","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Filters"}}}},{"name":"project","in":"query","content":{"application/json":{"schema":{"type":"object","properties":{"style":{"$ref":"#/components/schemas/Filters"},"selected":{"type":"array","items":{"$ref":"#/components/schemas/Pin"}}},"required":[],"additionalProperties":false}}}},{"name":"history","in":"query","content":{"application/json":{"schema":{"type":"object","properties":{"adopted":{"type":"array","items":{"type":"object","properties":{"family_id":{"type":"string"},"status":{"type":"string"},"file_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"required":["family_id","status"],"additionalProperties":true}}},"required":[],"additionalProperties":true}}}},{"name":"mode","in":"query","schema":{"type":"string","enum":["explore","design","exact"]}},{"name":"seed","in":"query","schema":{"type":"string","maxLength":256}},{"name":"cursor","in":"query","schema":{"type":"string","maxLength":256}},{"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":20}},{"name":"candidate_pool","in":"query","schema":{"type":"integer","minimum":50,"maximum":100}},{"name":"response_profile","in":"query","schema":{"type":"string","enum":["full","compact"]}},{"name":"unclassified","in":"query","schema":{"type":"boolean","description":"Only families without any category. Conflicts with filters.category."}}],"responses":{"200":{"description":"Matching exact files or an empty result","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SearchPage"}}}},"400":{"description":"Invalid input or cursor","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}},"503":{"description":"Temporarily unavailable","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}},"headers":{"Retry-After":{"schema":{"type":"string"}}}}}},"post":{"operationId":"browseStructuredComponents","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/BrowseRequest"}}}},"responses":{"200":{"description":"Matching exact files or an empty result","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SearchPage"}}}},"400":{"description":"Invalid input or cursor","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}},"503":{"description":"Temporarily unavailable","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}},"headers":{"Retry-After":{"schema":{"type":"string"}}}}}}},"/v1/health":{"get":{"operationId":"getHealth","responses":{"200":{"description":"Catalog, index and execution versions"},"503":{"description":"Unavailable"}}}},"/v1/assets/{id}":{"get":{"operationId":"getFamily","parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}],"responses":{"307":{"description":"Redirect to static family JSON; the target can return 404"}}}},"/catalog-info.json":{"get":{"operationId":"getCatalogNavigation","responses":{"200":{"description":"Published counts and exact filter values","content":{"application/json":{"schema":{"$ref":"#/components/schemas/CatalogInfo"}}}}}}},"/version.json":{"get":{"operationId":"getVersion","responses":{"200":{"description":"Accepted catalog version and historical scores"}}}}},"components":{"schemas":{"Filters":{"type":"object","properties":{"source":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"license":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"distribution_status":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"category":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"format":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"structure":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"content_type":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"species":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"state":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"view":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"role":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"object":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"depiction_kind":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"color_mode":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"palette_traits":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"representation":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"detail":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"realism":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"series":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"asset_id":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"family_id":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"file_sha256":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}}]},"transparent":{"oneOf":[{"type":"string"},{"type":"array","items":{"type":"string"}},{"type":"boolean"}]}},"required":[],"additionalProperties":false},"Pin":{"type":"object","properties":{"asset_id":{"type":"string"},"family_id":{"type":"string"},"file_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"required":["family_id","file_sha256"],"additionalProperties":false},"SearchRequest":{"type":"object","properties":{"query":{"type":"string","minLength":1,"maxLength":512},"filters":{"$ref":"#/components/schemas/Filters"},"preferences":{"$ref":"#/components/schemas/Filters"},"project":{"type":"object","properties":{"style":{"$ref":"#/components/schemas/Filters"},"selected":{"type":"array","items":{"$ref":"#/components/schemas/Pin"}}},"required":[],"additionalProperties":false},"history":{"type":"object","properties":{"adopted":{"type":"array","items":{"type":"object","properties":{"family_id":{"type":"string"},"status":{"type":"string"},"file_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"required":["family_id","status"],"additionalProperties":true}}},"required":[],"additionalProperties":true},"mode":{"type":"string","enum":["explore","design","exact"]},"seed":{"type":"string","maxLength":256},"cursor":{"type":"string","maxLength":256},"limit":{"type":"integer","minimum":1,"maximum":20},"candidate_pool":{"type":"integer","minimum":50,"maximum":100},"response_profile":{"type":"string","enum":["full","compact"]},"unclassified":{"type":"boolean","description":"Only families without any category. Conflicts with filters.category."}},"required":["query"],"additionalProperties":false},"BrowseRequest":{"type":"object","properties":{"filters":{"$ref":"#/components/schemas/Filters"},"preferences":{"$ref":"#/components/schemas/Filters"},"project":{"type":"object","properties":{"style":{"$ref":"#/components/schemas/Filters"},"selected":{"type":"array","items":{"$ref":"#/components/schemas/Pin"}}},"required":[],"additionalProperties":false},"history":{"type":"object","properties":{"adopted":{"type":"array","items":{"type":"object","properties":{"family_id":{"type":"string"},"status":{"type":"string"},"file_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"required":["family_id","status"],"additionalProperties":true}}},"required":[],"additionalProperties":true},"mode":{"type":"string","enum":["explore","design","exact"]},"seed":{"type":"string","maxLength":256},"cursor":{"type":"string","maxLength":256},"limit":{"type":"integer","minimum":1,"maximum":20},"candidate_pool":{"type":"integer","minimum":50,"maximum":100},"response_profile":{"type":"string","enum":["full","compact"]},"unclassified":{"type":"boolean","description":"Only families without any category. Conflicts with filters.category."}},"required":[],"additionalProperties":false},"Error":{"type":"object","properties":{"error":{"type":"string"},"message":{"type":"string"},"retryable":{"type":"boolean"}},"required":["error"],"additionalProperties":false},"SearchPage":{"type":"object","properties":{"results":{"type":"array","items":{"$ref":"#/components/schemas/Result"}},"next_cursor":{"type":["string","null"]},"bindings":{"type":"object"},"query_plan":{"type":"object"},"diagnostics":{"type":"object"},"service":{"type":"object"}},"required":["results","next_cursor","bindings","query_plan","diagnostics","service"],"additionalProperties":false},"Result":{"type":"object","properties":{"asset_id":{"type":"string"},"family_id":{"type":"string"},"variant_id":{"type":"string"},"title":{"type":"string"},"selected_file":{"type":"object","properties":{"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"format":{"type":"string"},"structure":{"type":"string"},"appearance":{"type":"object"}},"required":["sha256","format"],"additionalProperties":true},"selected_source":{"type":"object","properties":{"source":{"type":"string"},"license":{"type":"array","items":{"type":"string"}},"author":{"type":["string","null"]},"attribution":{"type":["string","null"]},"provenance":{"type":"array","items":{"type":"object"}}},"required":["source","license","provenance"],"additionalProperties":true},"preview":{"type":"object","properties":{"url":{"type":"string","format":"uri"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}},"required":["url","sha256"],"additionalProperties":true},"download":{"type":"object","properties":{"url":{"type":"string","format":"uri"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"format":{"type":"string"},"size_bytes":{"type":"integer"}},"required":["url","sha256","format","size_bytes"],"additionalProperties":false},"metadata_url":{"type":"string","format":"uri"},"text_content":{"type":["object","null"]},"selected_science":{"type":"object"},"pinned":{"type":"boolean"}},"required":["asset_id","family_id","title","selected_file","selected_source","preview","download","metadata_url"],"additionalProperties":true},"CatalogInfo":{"type":"object","properties":{"catalog_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"originals":{"type":"integer"},"families":{"type":"integer"},"categories":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"en":{"type":"string"},"zh":{"type":"string"},"families":{"type":"integer"}},"required":[],"additionalProperties":false}},"unclassified_families":{"type":"integer"},"sources":{"type":"array","items":{"type":"object"}},"facets":{"type":"object","additionalProperties":{"type":"array","items":{"type":"object","properties":{"value":{"type":"string"},"families":{"type":"integer"}},"required":[],"additionalProperties":false}}}},"required":["catalog_sha256","categories","sources","facets"],"additionalProperties":true}}}}
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MGA-resource · mainly-for-agent",
+    "version": "2.0.0",
+    "description": "Medical illustration components. Try GET /v2/search?q=lung on this origin. Read items[].results first. Related material cannot satisfy the requested subject. Retrieve only selected originals, verify download.sha256 and keep selected_source.provenance. Legacy v1 endpoints retain a single result list."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origin serving this contract"
+    },
+    {
+      "url": "https://mga-resource-mainly-for-agent.pages.dev"
+    }
+  ],
+  "paths": {
+    "/v2/search": {
+      "get": {
+        "operationId": "findSubject",
+        "summary": "Search for one subject. No sign-in.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or stale cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary failure. Honor Retry-After when present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "example": "lung"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12,
+              "default": 3,
+              "description": "Per section per item."
+            }
+          }
+        ],
+        "tags": [
+          "Subject search"
+        ]
+      },
+      "post": {
+        "operationId": "findIllustrations",
+        "summary": "Find one subject, separate components or a category in one request.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or stale cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary failure. Honor Retry-After when present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectRequest"
+              },
+              "examples": {
+                "one": {
+                  "value": {
+                    "query": "肺"
+                  }
+                },
+                "separate": {
+                  "value": {
+                    "items": [
+                      {
+                        "id": "1",
+                        "query": "lung"
+                      },
+                      {
+                        "id": "2",
+                        "query": "heart"
+                      }
+                    ],
+                    "limit": 3
+                  }
+                },
+                "style": {
+                  "value": {
+                    "query": "lung",
+                    "mode": "design",
+                    "project": {
+                      "style": {
+                        "style": "line"
+                      }
+                    }
+                  }
+                },
+                "category": {
+                  "value": {
+                    "filters": {
+                      "category": "organs"
+                    }
+                  }
+                },
+                "compound": {
+                  "value": {
+                    "query": "肺功能检查"
+                  }
+                },
+                "gap": {
+                  "value": {
+                    "query": "alveolar macrophage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Subject search"
+        ]
+      }
+    },
+    "/v2/catalog": {
+      "get": {
+        "operationId": "readSubjectCatalog",
+        "summary": "List category IDs, parent IDs, family counts and available filters.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectCatalog"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or stale cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary failure. Honor Retry-After when present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Subject search"
+        ]
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "operationId": "searchComponents",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filters"
+                }
+              }
+            }
+          },
+          {
+            "name": "preferences",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filters"
+                }
+              }
+            }
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "style": {
+                      "$ref": "#/components/schemas/Filters"
+                    },
+                    "selected": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Pin"
+                      }
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "name": "history",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "adopted": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "family_id": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "file_sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "family_id",
+                          "status"
+                        ],
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "explore",
+                "design",
+                "exact"
+              ]
+            }
+          },
+          {
+            "name": "seed",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "candidate_pool",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "response_profile",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            }
+          },
+          {
+            "name": "unclassified",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "Only families without any category. Conflicts with filters.category."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching exact files or an empty result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      },
+      "post": {
+        "operationId": "searchStructuredComponents",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching exact files or an empty result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      }
+    },
+    "/v1/browse": {
+      "get": {
+        "operationId": "browseComponents",
+        "parameters": [
+          {
+            "name": "filters",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filters"
+                }
+              }
+            }
+          },
+          {
+            "name": "preferences",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filters"
+                }
+              }
+            }
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "style": {
+                      "$ref": "#/components/schemas/Filters"
+                    },
+                    "selected": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Pin"
+                      }
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          {
+            "name": "history",
+            "in": "query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "adopted": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "family_id": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "file_sha256": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                          }
+                        },
+                        "required": [
+                          "family_id",
+                          "status"
+                        ],
+                        "additionalProperties": true
+                      }
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "explore",
+                "design",
+                "exact"
+              ]
+            }
+          },
+          {
+            "name": "seed",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "candidate_pool",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "response_profile",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            }
+          },
+          {
+            "name": "unclassified",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "Only families without any category. Conflicts with filters.category."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching exact files or an empty result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      },
+      "post": {
+        "operationId": "browseStructuredComponents",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching exact files or an empty result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Catalog, index and execution versions"
+          },
+          "503": {
+            "description": "Unavailable"
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      }
+    },
+    "/v1/assets/{id}": {
+      "get": {
+        "operationId": "getFamily",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "307": {
+            "description": "Redirect to static family JSON; the target can return 404"
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      }
+    },
+    "/catalog-info.json": {
+      "get": {
+        "operationId": "getCatalogNavigation",
+        "responses": {
+          "200": {
+            "description": "Published counts and exact filter values",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogInfo"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      }
+    },
+    "/version.json": {
+      "get": {
+        "operationId": "getVersion",
+        "responses": {
+          "200": {
+            "description": "Accepted catalog version and historical scores"
+          }
+        },
+        "tags": [
+          "Legacy v1"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Filters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "license": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "distribution_status": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "category": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "format": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "structure": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "content_type": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "species": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "state": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "view": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "role": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "object": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "depiction_kind": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "color_mode": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "palette_traits": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "representation": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "detail": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "realism": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "series": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "asset_id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "family_id": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "file_sha256": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "transparent": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Pin": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "family_id": {
+            "type": "string"
+          },
+          "file_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "family_id",
+          "file_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "SearchRequest": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "project": {
+            "type": "object",
+            "properties": {
+              "style": {
+                "$ref": "#/components/schemas/Filters"
+              },
+              "selected": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Pin"
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "history": {
+            "type": "object",
+            "properties": {
+              "adopted": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "family_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "file_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "family_id",
+                    "status"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "explore",
+              "design",
+              "exact"
+            ]
+          },
+          "seed": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "candidate_pool": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100
+          },
+          "response_profile": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "unclassified": {
+            "type": "boolean",
+            "description": "Only families without any category. Conflicts with filters.category."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "BrowseRequest": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "project": {
+            "type": "object",
+            "properties": {
+              "style": {
+                "$ref": "#/components/schemas/Filters"
+              },
+              "selected": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Pin"
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "history": {
+            "type": "object",
+            "properties": {
+              "adopted": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "family_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "file_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "required": [
+                    "family_id",
+                    "status"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "explore",
+              "design",
+              "exact"
+            ]
+          },
+          "seed": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "candidate_pool": {
+            "type": "integer",
+            "minimum": 50,
+            "maximum": 100
+          },
+          "response_profile": {
+            "type": "string",
+            "enum": [
+              "full",
+              "compact"
+            ]
+          },
+          "unclassified": {
+            "type": "boolean",
+            "description": "Only families without any category. Conflicts with filters.category."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "SearchPage": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Result"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bindings": {
+            "type": "object"
+          },
+          "query_plan": {
+            "type": "object"
+          },
+          "diagnostics": {
+            "type": "object"
+          },
+          "service": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "results",
+          "next_cursor",
+          "bindings",
+          "query_plan",
+          "diagnostics",
+          "service"
+        ],
+        "additionalProperties": false
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "family_id": {
+            "type": "string"
+          },
+          "variant_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "selected_file": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "format": {
+                "type": "string"
+              },
+              "structure": {
+                "type": "string"
+              },
+              "appearance": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "sha256",
+              "format"
+            ],
+            "additionalProperties": true
+          },
+          "selected_source": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "license": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "author": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "attribution": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "provenance": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "source",
+              "license",
+              "provenance"
+            ],
+            "additionalProperties": true
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "url",
+              "sha256"
+            ],
+            "additionalProperties": true
+          },
+          "download": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "format": {
+                "type": "string"
+              },
+              "size_bytes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "url",
+              "sha256",
+              "format",
+              "size_bytes"
+            ],
+            "additionalProperties": false
+          },
+          "metadata_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "text_content": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "selected_science": {
+            "type": "object"
+          },
+          "pinned": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "asset_id",
+          "family_id",
+          "title",
+          "selected_file",
+          "selected_source",
+          "preview",
+          "download",
+          "metadata_url"
+        ],
+        "additionalProperties": true
+      },
+      "CatalogInfo": {
+        "type": "object",
+        "properties": {
+          "catalog_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "originals": {
+            "type": "integer"
+          },
+          "families": {
+            "type": "integer"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                },
+                "zh": {
+                  "type": "string"
+                },
+                "families": {
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "unclassified_families": {
+            "type": "integer"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "facets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "families": {
+                    "type": "integer"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "required": [
+          "catalog_sha256",
+          "categories",
+          "sources",
+          "facets"
+        ],
+        "additionalProperties": true
+      },
+      "SubjectRequest": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 512,
+            "description": "One subject. Empty or omitted with no items means browse."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "A short, unique item ID in this request.",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "One independent request per entry. Do not split a compound subject."
+          },
+          "filters": {
+            "$ref": "#/components/schemas/Filters"
+          },
+          "seed": {
+            "type": "string",
+            "description": "Reuse the returned seed within a project or when paging.",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "project": {
+            "type": "object",
+            "properties": {
+              "style": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "flat",
+                      "line",
+                      "detailed",
+                      "silhouette"
+                    ]
+                  },
+                  "color_mode": {
+                    "type": "string"
+                  },
+                  "representation": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": "string"
+                  },
+                  "realism": {
+                    "type": "string"
+                  },
+                  "series": {
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "selected": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Pin"
+                },
+                "maxItems": 200
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "explore",
+              "exact",
+              "design"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 3,
+            "description": "Per section per item."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The opaque cursor for one item and section. Repeat the original input and seed.",
+            "maxLength": 4096
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "query",
+            "items"
+          ]
+        },
+        "description": "Maximum JSON body 16 KiB. Do not send local use history. Use filters.category for a category. An empty object browses the catalog."
+      },
+      "SubjectCandidate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Result"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "zh": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "style": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "category": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason_zh": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rank_band": {
+                "type": "number",
+                "description": "Only reorder unpinned candidates within the same band and section."
+              },
+              "subject": {
+                "type": "string",
+                "description": "Primary object for this candidate."
+              },
+              "basis": {
+                "type": "string",
+                "description": "Evidence used to identify the subject."
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "CandidateGroup": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "A short, unique item ID in this request."
+          },
+          "query": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "no_match",
+              "alternatives_only",
+              "error"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectCandidate"
+            },
+            "description": "Matches to the requested subject and applicable style."
+          },
+          "style_alternatives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectCandidate"
+            },
+            "description": "Same subject with a different or unverified drawing style. Inspect the preview before selecting."
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectCandidate"
+            },
+            "description": "Context only. Never treat as a match."
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "style_alternatives": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "related": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "results",
+              "style_alternatives",
+              "related"
+            ],
+            "additionalProperties": false
+          },
+          "cursors": {
+            "type": "object",
+            "properties": {
+              "results": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "style_alternatives": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "related": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "results",
+              "style_alternatives",
+              "related"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "description": "Failure for this item. Other items can still succeed.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "query",
+          "status",
+          "results",
+          "style_alternatives",
+          "related",
+          "counts",
+          "cursors"
+        ],
+        "additionalProperties": true
+      },
+      "StyleSuggestion": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "line",
+              "detailed",
+              "silhouette"
+            ]
+          },
+          "covered": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A short, unique item ID in this request."
+            }
+          }
+        },
+        "required": [
+          "style",
+          "covered",
+          "total",
+          "missing"
+        ],
+        "additionalProperties": true
+      },
+      "SubjectPage": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "seed": {
+            "type": "string"
+          },
+          "style_suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StyleSuggestion"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CandidateGroup"
+            }
+          },
+          "service": {
+            "type": "object",
+            "description": "Catalog identity and database usage."
+          }
+        },
+        "required": [
+          "version",
+          "seed",
+          "style_suggestions",
+          "items"
+        ],
+        "additionalProperties": true
+      },
+      "SubjectCatalog": {
+        "type": "object",
+        "properties": {
+          "catalog_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "originals": {
+            "type": "integer"
+          },
+          "families": {
+            "type": "integer"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "parent": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "zh": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                },
+                "families": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "parent",
+                "zh",
+                "en",
+                "families"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "unclassified_families": {
+            "type": "integer"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "facets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "families": {
+                    "type": "integer"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            }
+          },
+          "aliases": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "catalog_sha256",
+          "categories",
+          "sources",
+          "facets"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "security": []
+}
