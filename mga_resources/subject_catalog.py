@@ -251,7 +251,7 @@ _VIEW_SUFFIX = re.compile(
     r"normal|green drawing|front|back|lobe|lobes|silhouette|exploded|section|slices?|slice2|"
     r"interior|cross|cros|crosssection|one color|above|side|white|schematic|"
     r"chambers visible|conduction|nodes branches fibers|vascularization|valves|"
-    r"view|detailed|labeled|segmentation|from top|from behind|part|vision|basal ganglia|"
+    r"view|detailed|labeled|segmentation|from top|top view|from behind|part|vision|basal ganglia|"
     r"amygdala|hippocampus|with emphasis on hippocampus|with colorful neurons|"
     r"cortex|brainstem|cerebellum|v2|with s1))+$"
 )
@@ -505,6 +505,100 @@ def _rules(rows):
     return [(key, re.compile(r"\b(?:" + expr + r")\b")) for key, expr in rows]
 
 
+# Compound names are assessed before their individual words or broad
+# collection names. These rules only assign a subject, not experimental
+# metadata or a claim that the diagram is scientifically accurate.
+_COMPOUNDS = _rules([
+    ("compartments", r"chloroplasts?"),
+    ("instruments", r"(?:dna|genome|rna) sequencer"),
+    ("diagnostics", r"hiv self test|(?:treadmill|arteriosclerosis) test"),
+    ("nervous", r"^flyem hemibrain$"),
+    # Equipment, consumables, experiments and exam scenes.
+    ("labware", r"(?:\d+\s?well )?(?:q?pcr|multiwell) plate|(?:sequencing|microarray) chip|"
+     r"bacteria culture (?:cotton swa[bp]|loop)|(?:bacteria|cell) spreader|cell scraper|"
+     r"petri dish with hek293|counting chamber|glass slide|reagent bottle|bottle medium|"
+     r"(?:burette|funnel|buechnerfunnel|erlenmeyer|measuring ?cylinder|measuring jug|testtube|"
+     r"spraybottle|rubber bung|tweezer|wooden clamp|dyetray|mortar|condensers?)"),
+    ("instruments", r"lab(?:oratory)? (?:stands?|scissor jack)|q?pcr machine|thermal ?cycler|"
+     r"cell culture equipment|electrophoresis chamber|liquid chromatography machine|"
+     r"western blot transfer device|protein analysis bio layer interferometry system|"
+     r"cell sorter|cyclic voltammetry cell|bunsen burner|pacbiosequencer|cytoflex|"
+     r"dissecting scissors|^[wty] maze (?:3d|apparatus)$"),
+    ("care_devices", r"ultrasound device|endotracheal tube|cpap machine|baby incubator|"
+     r"clinical mri scanner|intravenous drip|ultrasound machine"),
+    ("ppe", r"nitrile gloves"),
+    ("other_samples", r"blood smear"),
+    ("diagnostics", r"colonofiberscopy|colonoscopy|endoscopy|(?:influenza|malaria) test(?:ing)?|"
+     r"(?:malaria|hiv) (?:positive|negative)|"
+     r"radio isotope inspection|hiv inconclusive|eeg 10 20"),
+    ("health_services", r"(?:pre)?counseling\d*|antenatal care visit|doctor patient"),
+    ("treatments", r"fixing (?:his|her) arm with a sling|^cpr$"),
+    ("lab_procedures", r"taking blood sample|drawing blood|(?:pipette|microscope) (?:operation|observation)|"
+     r"clean bench work|working on a clean bench|scientist pipetting|protein purification|"
+     r"western blotting|virus titer plaque assay|virus lab research|dilutionseries|"
+     r"calcium imaging|patch clamp|^filtration(?: \d+)?$"),
+    ("animal_procedures", r"resident intruder assay|rodent recording|running wheel activity test|"
+     r"maze behavior design|rat with enlarged head and silicon probes"),
+    ("informatics", r"single cell rna seq|differential gene expression|gwas"),
+    ("plots", r"tree life prokarytes"),
+    ("symbols", r"label for|photo ok (?:en|ja)|^hexagon \w+$"),
+    ("settings", r"seminar scenery|hospital setting|pickup truck"),
+    # Diseases and body-part names whose surrounding words identify another subject.
+    ("conditions", r"aortic dissection|fanconi anemia|asthma|cardiomyopathy|cleft palate|"
+     r"arteriovenous malformation|colonic polyposis|dental caries|endometriosis|epicanthus|"
+     r"clinodactyly|measles|psoriasis|sarcopenia|tuberous sclerosis|vitiligo|polydactyly"),
+    ("medication", r"suppository"),
+    ("human_figures", r"using a walker with arm rests"),
+    ("activities", r"wash(?:ing)? hands"),
+    ("staff", r"researcher making a (?:circle|cross) with arms"),
+    ("other_cells", r"protoplasts?"),
+    ("botany", r"bird s foot trefoil|rice root anatomy|earthmoss|moss gametophore"),
+    ("birds", r"java sparrow|laughingthrush|mute swan|wild turkey"),
+    ("fish", r"acanthurus triostegus|amphiprion ocellaris|fathead minnow"),
+    ("herpetofauna", r"chinese alligator|eumeces latiscutatus|puerto rican coqui"),
+    ("arthropods", r"american dog tick|two spotted cricket expressing gfp|pill bug|"
+     r"(?:cotesia kariyai|diaphania indica|eligma narcissus|louse) adult"),
+    ("other_animals", r"anemone polyp|japanese sea cucumber|channeled apple snail"),
+    ("parasites", r"anclystoma duodenale|bilharzie|echinococcus granulosus"),
+    ("fungi", r"powdery mildew|conidia|mycelium|germlings|fungal cells"),
+    ("algae", r"chlamydomona cells"),
+    ("bacteria", r"mycobacterium tuberculosis|bacteria[12]m(?:plus)?|"
+     r"archaea cells|prokaryote cell|mollicutes cells|coryneform bacterias|bacteria with flagellum"),
+    ("viruses", r"coronavirus|sars cov \d virion"),
+    ("body_parts", r"mushroom bod(?:y|ies)|hippocampus atlas|dorsal hippocampus|prefrontal hippocampus|"
+     r"dorsal horn|lateral horn|olfactory system|gut and cns|cerebellar cortex scheme|"
+     r"motor cortex circuit scheme|brain spinal cord anterior horn|sagittal section of the breast|"
+     r"finger ?tip(?: pads| section)?$|^head$|^silhouette cns$"),
+    ("tissues", r"ureteric stalk|epithelial layer|epithelium stratified|egg chamber"),
+    # Whole cells, their components and biochemical processes.
+    ("development", r"\d+ cells? (?:stage|embryo)|cell stage embryo|zygote|^fetus(?: \d+.*)?$|"
+     r"^formation of (?:the nephric duct|ureteric bud)|nephron development|gastrulation|fertilization"),
+    ("cell_processes", r"mitotic|centrosome maturation|tumorigenesis|(?:endo|exo|phago)cytosis|"
+     r"^cell (?:death|growth)$|er to golgi anterograde transport|ribosome translation|"
+     r"platelet aggregation|neutrophil extravasation|generic protein folding|"
+     r"endoglucanase degrades cellulose|antibody heavy chain vdj recombination"),
+    ("physiology", r"action potential"),
+    ("neural_cells", r"olfactory receptor cell|neurone basic drawing"),
+    ("immune_cells", r"b cell with igm receptors|^immune cells$"),
+    ("blood_cells", r"^blood cells$|myelocyte"),
+    ("other_cells", r"^emptycell(?: \d+| 3d \d+| oval| squarerounded(?: portrait)?)$|"
+     r"fibrocyte|collecting duct cell|epithelium (?:gobelet )?cell|melanocytes"),
+    ("cell_lines", r"cell (?:cho|he la|mdck|s2|sf9|vero)$"),
+    ("compartments", r"mitochondrium|endoplasmatic reticulum|^vacuole"),
+    ("membranes", r"^(?:nuclear |isolation )?membrane$|gram (?:positive|negative) bacteria cell wall"),
+    ("subcellular", r"microtubule|cell (?:actine|intermediate) filament|desmosome|"
+     r"(?:gap|tight) junction|synapse|stereocilia|biocondensate"),
+    ("receptors", r"classes of gpcrs|ionic channels|^cd4$"),
+    ("nucleic_acids", r"u7snrna|aauuu sequence|aug start codon|polyadenylate|2 5 oligoadenylate"),
+    ("proteins", r"laminin network|alpha helix|coiled coil|random coil|kinesin|myoglobin|"
+     r"troponin|rubisco|mitochondrial chaperonin|proteoglycan|atp synthase|"
+     r"^sars cov \d spike|^(?:zfn|talen|crispr cas9)(?: blue| orange| pink)?$"),
+    ("chemicals", r"^ions \w+$|^lipid \w+$|^phospholipid$|jasplakinolide"),
+    ("unclassified", r"^christophe leterrier$|^pet$|^phw30 orig$|^calcium store (?:open|closed)$|"
+     r"^counting raster$|^isolation$|^endocrine organ$"),
+])
+
+
 _BEFORE_TERMS = _rules([
     ("human_figures", r"teacher making a (?:circle|cross) with arms"),
     ("staff", r"hair person in lab coat"),
@@ -671,6 +765,29 @@ def _subject(title, source, upstream, tags):
     organ = _organ(title)
     if organ:
         return organ, "organ title"
+    if source == "healthicons" and title == "liver alt" and "organ" in tags:
+        return _ORGANS["liver"], "organ title"
+    if source == "nih-bioart" and title == "gradient" and "heatmap" in tags:
+        return title_only("plots")
+    if source == "scisvg" and title == "layers":
+        return title_only("symbols")
+    if source == "bioicons" and upstream == "chemistry" and re.match(r"(?:brown )?bottles?\b", title):
+        return title_only("labware")
+    if source == "bioicons" and title == "mousekidney cystic sagittal":
+        return ("urinary", "cystic kidney", "囊性肾"), "organ title"
+    if title == "kidneys and adrenal glands":
+        return ("urinary", title, "肾脏与肾上腺"), "organ title"
+    if title in {"trachea and bronchial tree", "trachea bronchi"}:
+        return ("respiratory", "trachea and bronchi", "气管与支气管"), "organ title"
+    if title == "hippocampus and prefrontal cortex in rat s brain":
+        return title_only("body_parts")
+    if re.fullmatch(r"(?:adult hooded |adult |obese )?(?:rat|mouse) (?:walking|running)", title):
+        return _ANIMALS[_SPECIES.search(title)[0]], "species title"
+    for category, pattern in _COMPOUNDS:
+        if pattern.search(title):
+            if category == "unclassified":
+                return ("unclassified", title, ""), "pending subject review"
+            return title_only(category)
     if source == "bioicons" and upstream == "imaging" and re.match(r"spectral (?:ami|aura|lago)\b", title):
         return title_only("instruments")
     animal = _SPECIES.search(title)
@@ -731,6 +848,8 @@ def classify(record: dict) -> dict:
         raw_title = raw_title.rsplit(" — ", 1)[0]
     title = _norm(raw_title)
     tags = frozenset(_norm(t) for t in record.get("tags") or [])
+    if record.get("source") == "nih-bioart" and title == "gradient" and "heatmap" in _norm(record.get("description")):
+        tags = tags | {"heatmap"}
     source = record.get("source")
     upstream = _norm(record.get("upstream_category"))
     binding = (record.get("sha256"), record.get("preview_sha256"))

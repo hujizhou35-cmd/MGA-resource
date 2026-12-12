@@ -1,0 +1,314 @@
+[
+  {
+    "title": "qPCR Machine",
+    "root": "lab_equipment",
+    "forbidden": [
+      "experimental_actions",
+      "omics_data"
+    ],
+    "reason": "NIH 描述的是抽屉打开的定量 PCR 仪，Bioicons 也把同名图放在实验仪器中。画面主体是设备。"
+  },
+  {
+    "title": "96well pcr plate sky",
+    "root": "lab_equipment",
+    "forbidden": [
+      "experimental_actions",
+      "samples"
+    ],
+    "reason": "Bioicons 将这张 96 孔 PCR 板归入实验器材。PCR 指明用途，孔板本身是耗材。"
+  },
+  {
+    "title": "electrophoresis chamber",
+    "root": "lab_equipment",
+    "forbidden": [
+      "experimental_actions"
+    ],
+    "reason": "Bioicons 的实验器材图展示电泳槽，槽体与进行电泳的动作应分开。"
+  },
+  {
+    "title": "Micropipette",
+    "root": "lab_equipment",
+    "forbidden": [
+      "experimental_actions",
+      "samples"
+    ],
+    "reason": "SciSVG 明确描述了退吸头按钮和体积窗口。吸头上的液滴不足以把器具归为样本或操作。"
+  },
+  {
+    "title": "Pipette operation (in PPE suit)",
+    "root": "experimental_actions",
+    "forbidden": [
+      "medical_devices",
+      "lab_equipment",
+      "people"
+    ],
+    "reason": "Togo 标明穿防护服进行移液。要找的是移液动作，防护服和移液器都是场景要素。"
+  },
+  {
+    "title": "Microscope operation (in PPE suit)",
+    "root": "experimental_actions",
+    "forbidden": [
+      "medical_devices",
+      "lab_equipment",
+      "people"
+    ],
+    "reason": "Togo 标明穿防护服使用显微镜观察。主体是使用仪器的操作过程。"
+  },
+  {
+    "title": "A woman working on a clean bench",
+    "root": "experimental_actions",
+    "forbidden": [
+      "lab_equipment",
+      "people"
+    ],
+    "reason": "Togo 将图标记为科研活动，标题明确有人正在超净工作台上操作。"
+  },
+  {
+    "title": "Pulmonary function test child",
+    "root": "clinical_exams",
+    "forbidden": [
+      "organs",
+      "people",
+      "medical_devices"
+    ],
+    "reason": "截图中儿童正对仪器吹气。Togo 的肺标签指检查部位，画面展示肺功能检查。"
+  },
+  {
+    "title": "Thyroid ultrasound female",
+    "root": "clinical_exams",
+    "forbidden": [
+      "organs",
+      "people",
+      "medical_devices"
+    ],
+    "reason": "Togo 标明女性接受甲状腺超声检查，甲状腺是受检部位。"
+  },
+  {
+    "title": "Ultrasound examination",
+    "root": "clinical_exams",
+    "forbidden": [
+      "medical_devices",
+      "people"
+    ],
+    "reason": "Togo 的超声检查图表达检查过程，与独立超声设备图分开。"
+  },
+  {
+    "title": "Defibrillator",
+    "root": "medical_devices",
+    "forbidden": [
+      "organs",
+      "clinical_exams"
+    ],
+    "reason": "截图用心形和闪电表示除颤器。Health Icons 的来源分类是设备，心形不能当作心脏解剖图。"
+  },
+  {
+    "title": "CPAP machine",
+    "root": "medical_devices",
+    "forbidden": [
+      "lab_equipment",
+      "organs"
+    ],
+    "reason": "Health Icons 标注为持续气道正压通气设备，呼吸相关标签不能让它进入器官或实验仪器。"
+  },
+  {
+    "title": "Ultrasound Device",
+    "root": "medical_devices",
+    "forbidden": [
+      "clinical_exams",
+      "organs"
+    ],
+    "reason": "Health Icons 把这件超声仪列为设备。检查场景和受检部位各有自己的类别。"
+  },
+  {
+    "title": "Endotracheal Tube",
+    "root": "medical_devices",
+    "forbidden": [
+      "lab_equipment",
+      "organs"
+    ],
+    "reason": "Health Icons 指明这是供气道使用的气管导管。它既非实验试管，也非气管本体。"
+  },
+  {
+    "title": "Urine Sample",
+    "root": "samples",
+    "forbidden": [
+      "organs",
+      "medical_devices",
+      "lab_equipment"
+    ],
+    "reason": "截图中尿杯代表尿液标本。Health Icons 的 Kidney 说明关联部位，容器也不是独立器材的检索目标。"
+  },
+  {
+    "title": "peripheral blood",
+    "root": "samples",
+    "forbidden": [
+      "organs",
+      "cells"
+    ],
+    "reason": "Togo 标题明确是外周血。血液样本与单个血细胞有别，不能沿用其宽泛 Organs 标签。"
+  },
+  {
+    "title": "Blood Smear Unstained",
+    "root": "samples",
+    "forbidden": [
+      "lab_equipment",
+      "cells"
+    ],
+    "reason": "NIH 明确说明玻片上已经铺有血膜。主体是未染色血涂片，不能按载玻片或单个细胞归类。"
+  },
+  {
+    "title": "Dental treatment child",
+    "root": "clinical_care",
+    "forbidden": [
+      "clinical_exams",
+      "people",
+      "medical_devices"
+    ],
+    "reason": "Togo 标明儿童接受牙科治疗。治疗是主要活动，儿童和器械用于交代场景。"
+  },
+  {
+    "title": "drug capsule 1",
+    "root": "clinical_care",
+    "forbidden": [
+      "samples",
+      "microbes",
+      "organelles"
+    ],
+    "reason": "Bioicons 的 drug 明确限定了药物胶囊，不能把胶囊解作微生物荚膜或细胞内囊泡。"
+  },
+  {
+    "title": "aortic dissection",
+    "root": "clinical_care",
+    "forbidden": [
+      "experimental_actions"
+    ],
+    "reason": "该图在 Bioicons 人体生理分类中，完整名称指主动脉夹层病变。不能把 dissection 单独解释成实验解剖操作。"
+  },
+  {
+    "title": "Computer Monitor",
+    "root": "omics_data",
+    "forbidden": [
+      "lab_equipment",
+      "medical_devices"
+    ],
+    "reason": "NIH 的描述明确是深灰色计算机显示器。Equipment 标签本身不能证明它是实验仪器或医疗监护仪。"
+  },
+  {
+    "title": "Sequence Alignment",
+    "root": "omics_data",
+    "forbidden": [
+      "molecules",
+      "experimental_actions"
+    ],
+    "reason": "SciSVG 明确描述为显示匹配、错配与缺口的双序列比对结果，主体是序列数据的表示。"
+  },
+  {
+    "title": "Phylogenetic Tree",
+    "root": "omics_data",
+    "forbidden": [
+      "plants",
+      "animals",
+      "illustration"
+    ],
+    "reason": "SciSVG 将图归入生物信息学。带分支节点的系统发育树用于表示关系，不是植物或装饰符号。"
+  },
+  {
+    "title": "Aligned sequences",
+    "root": "omics_data",
+    "forbidden": [
+      "experimental_actions",
+      "molecules"
+    ],
+    "reason": "Togo 将已比对的序列标为基因组学与生物信息学素材，表达的是数据关系。"
+  },
+  {
+    "title": "kidney beans",
+    "root": "illustration",
+    "forbidden": [
+      "organs"
+    ],
+    "reason": "Bioicons 的日常物品类中，词组 kidney beans 指芸豆。kidney 单词不足以证明画的是肾脏。"
+  },
+  {
+    "title": "Pickup Truck",
+    "root": "illustration",
+    "forbidden": [
+      "lab_equipment",
+      "medical_devices"
+    ],
+    "reason": "NIH 明确描述为抬高底盘的皮卡车。车辆应进入交通场景，不能用 Equipment 标签推成实验设备。"
+  },
+  {
+    "title": "Reaction Arrow",
+    "root": "illustration",
+    "forbidden": [
+      "molecules",
+      "experimental_actions"
+    ],
+    "reason": "SciSVG 描述的主角是表示反应方向的箭头，A、B 和 C 是符号示例。"
+  },
+  {
+    "title": "Branching Arrows",
+    "root": "illustration",
+    "forbidden": [
+      "omics_data",
+      "tissues_vessels"
+    ],
+    "reason": "NIH 明确描述为分叉箭头。它是通用图形符号，不能由 Data Visualization 标签认定为组学数据。"
+  },
+  {
+    "title": "Type1",
+    "root": "unclassified",
+    "forbidden": [
+      "clinical_care",
+      "cells",
+      "organs"
+    ],
+    "reason": "Bioicons 只提供 Type1 和人体生理大类。缺乏具体对象证据，不应猜测为某型疾病、细胞或器官。"
+  },
+  {
+    "title": "packet",
+    "root": "unclassified",
+    "forbidden": [
+      "clinical_care",
+      "samples",
+      "lab_equipment"
+    ],
+    "reason": "Bioicons 标题只说明有一个小包。没有证据指明内装药物、标本或试剂，应待核实。"
+  },
+  {
+    "title": "Pill bug",
+    "root": "animals",
+    "forbidden": [
+      "clinical_care"
+    ],
+    "reason": "Bioicons 归为动物，Togo 的等足目和甲壳类标签也一致。Pill bug 是鼠妇，不能按 pill 归入药品。"
+  },
+  {
+    "title": "Japanese sea cucumber",
+    "root": "animals",
+    "forbidden": [
+      "illustration",
+      "plants"
+    ],
+    "reason": "Togo 将海参明确标为棘皮动物，Bioicons 也列入动物。不能按 cucumber 放入食物或植物。"
+  },
+  {
+    "title": "Channeled apple snail",
+    "root": "animals",
+    "forbidden": [
+      "illustration",
+      "plants"
+    ],
+    "reason": "Togo 的来源分类指向软体动物和腹足纲。apple 是螺名的一部分，不能据此归到水果。"
+  },
+  {
+    "title": "Mycobacterium tuberculosis",
+    "root": "microbes",
+    "forbidden": [
+      "clinical_care",
+      "cells"
+    ],
+    "reason": "Togo 的生物分类标签明确指向细菌。主体为结核分枝杆菌，不能根据疾病关联或通用细胞标签误分。"
+  }
+]

@@ -4,14 +4,18 @@
 
 **Medical illustrations for researchers and drawing agents.** Find a lung, a cell or a clinical scene, check the preview and keep the exact file with its credit. Search is free and needs no sign-in.
 
-**[Open the library](https://mga-resource-mainly-for-agent.pages.dev/?lang=en)**  ·  **[Agent API](https://mga-resource-mainly-for-agent.pages.dev/agent?lang=en)**  ·  [Quick instructions](site/public/llms.txt)  ·  [OpenAPI](site/public/openapi.json)  ·  [Node example](site/public/agent-example.mjs)
+**[Open the library](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=en)**  ·  **[Agent API](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/agent?lang=en)**  ·  [Quick instructions](site/public/llms.txt)  ·  [OpenAPI](site/public/openapi.json)  ·  [Node example](site/public/agent-example.mjs)
 
-> **Version status** · The examples below describe v2 in this repository. Use a host serving this version. Production availability has not been verified. [Use the existing v1 endpoint](#v1).
+> **Version status** · The links above and v2 examples use the preview site. Production still runs v1. [Use the existing v1 endpoint](#v1).
+
+**[Browse by subject](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=en&category=cells)** · [All category checks](docs/SUBJECT-PAGES.zh-CN.md) · [Machine-readable results](data/diagnostics/subject-pages.json)
+
+The preview groups work by the main subject. A drawing of a cell, a cell culture procedure and a piece of lab equipment belong on separate pages. Choose a parent to browse its subcategories together, or expand the tree to narrow the result.
 
 ## Find one illustration
 
 ```sh
-curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
+curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
 ```
 
 Start at `items[0].results`. Check each item’s status, even on HTTP 200.
@@ -29,7 +33,7 @@ Browse the subject tree in the library or read `GET /v2/catalog` for category ID
 In the library, enter one object per line. For an agent, send a list in one call. Keep “pulmonary function test” together as one subject. If a specific subtype is missing, report the gap. A generic macrophage cannot establish an alveolar macrophage.
 
 ```sh
-curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search' \
+curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search' \
   -H 'Content-Type: application/json' \
   -d '{"items":[{"id":"1","query":"lung"},{"id":"2","query":"heart"}],"limit":3}'
 ```

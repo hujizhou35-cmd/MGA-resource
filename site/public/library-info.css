@@ -1,0 +1,39 @@
+.back-library {
+  background:var(--accent);
+  color:white;
+  border-radius:6px;
+  font-weight:600;
+  padding:.5rem .8rem;
+  white-space:nowrap;
+  text-decoration:none;
+}
+.back-library:hover {background:#00534f;text-decoration:none}
+.docs {padding-top:clamp(26px,4vw,58px);line-height:1.7}
+.eyebrow {color:var(--accent);margin-bottom:10px}
+.docs h1 {color:var(--ink);margin-bottom:18px;line-height:1.2}
+.docs h2 {font-size:1.25rem;margin-bottom:.5rem}
+.docs .story {max-width:76ch}
+.docs .row {gap:8px 20px;font-weight:600}
+.milestones {padding-left:18px}
+.docs img {display:block;width:100%;margin-block:20px}
+#source-status {margin:28px 0 8px;color:var(--accent);font-weight:600}
+#source-table {overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+#source-table:empty {display:none}
+#source-table table {margin:0;min-width:620px}
+#source-table :is(th,td) {border:0;border-bottom:1px solid var(--line);padding:12px 15px;vertical-align:top;font-size:.9rem}
+#source-table th {background:var(--pale);color:var(--ink);font-weight:600}
+#source-table tr:last-child td {border-bottom:0}
+#source-table tr:hover td {background:#f5faf9}
+#source-table :is(td,th):nth-child(3) {text-align:right;font-variant-numeric:tabular-nums}
+#source-table td:first-child a:first-child {font-weight:600}
+#source-table td:first-child a:last-child {display:block;text-decoration:none;font-size:.83rem}
+#source-table td:first-child a:last-child:hover {text-decoration:underline}
+@media (max-width:540px) {
+  .back-library {padding:.44rem .5rem}
+  .docs {padding-inline:15px}
+  #source-table :is(th,td) {padding:9px}
+}
+@media (max-width:350px) {
+  .utilities {gap:0}
+  .back-library {font-size:.73rem;padding-inline:.35rem}
+}

@@ -14,6 +14,50 @@ const family=row=>index.groups[row.n][0];
 const subject=row=>index.groups[row.n][3];
 const titles=rows=>rows.map(x=>index.groups[x.n][2]);
 const folder=key=>new Set(index.postings['c'+key]||[]);
+test('all catalog pages use the same strict family set, including bilingual root names',async()=>{
+  const roots=catalog.categories.filter(x=>!x.parent);
+  const assigned=new Set();
+  for(const c of catalog.categories){
+    const allowed=folder(c.id);
+    const item=await search({filters:{category:c.id},seed:'catalog-check',limit:12});
+    assert.equal(item.counts.results,c.families,c.id);
+    assert.equal(item.related.length+item.style_alternatives.length,0,c.id);
+    assert(item.results.every(x=>allowed.has(x.n)),c.id);
+    if(c.parent)continue;
+    for(const id of new Set([...allowed].map(n=>index.groups[n][0]))){
+      assert(!assigned.has(id),id);
+      assigned.add(id);
+    }
+    for(const query of [c.zh,c.en]){
+      const result=await search({query});
+      assert.equal(result.counts.results,c.families,query);
+      assert(result.results.every(x=>allowed.has(x.n)),query);
+    }
+  }
+  assert.equal(assigned.size,catalog.families);
+  console.log(roots.length,'roots and',catalog.categories.length,'browse nodes');
+});
+test('cross-category boundaries from original titles and source descriptions',async()=>{
+  const examples=[];
+  for(const kind of ['science','applied']){
+    examples.push(...JSON.parse(await readFile(new URL('../data/benchmarks/subject-boundaries-'+kind+'.json',import.meta.url))));
+  }
+  const failures=[];
+  for(const {title,root,forbidden,reason} of examples){
+    // Arcadia names the rendering variant after the em dash.
+    const key=title.replace(/ — tricolor-stroke$/,'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const rows=(index.postings['t'+key]||[]).filter(n=>index.groups[n][2]===key);
+    const allowed=folder(root);
+    if(!rows.length||!reason||!forbidden.length||rows.some(n=>!allowed.has(n)||forbidden.some(f=>folder(f).has(n)))){
+      failures.push([title,root,rows.map(n=>index.groups[n][5])]);
+    }
+  }
+  console.log('source-based boundary examples',examples.length);
+  assert.deepEqual(failures,[]);
+  for(const root of catalog.categories.filter(c=>!c.parent)){
+    assert(examples.filter(x=>x.root===root.id).length>=2,root.id);
+  }
+});
 test('all public identities, leaf categories and parent counts are coherent',async()=>{
   assert.equal(createHash('sha256').update(await readFile('site/lib/subject-index.json')).digest('hex'),report.index_sha256);
   const ids=new Set(),leaves=new Map(),hashes=new Set(),variants=new Set();

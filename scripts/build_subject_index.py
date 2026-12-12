@@ -96,14 +96,21 @@ def build(args):
             attrs = {k: v for k,v in values.items() if v and k not in
                      ("family_id","asset_id","file_sha256","category","object")}
             idx = attributes.setdefault(compact(attrs), len(attributes))
-            title = norm(src["title"].split(" — ")[0])
+            title = norm(src["title"].rsplit(" — ", 1)[0] if src["source"]=="arcadia" else src["title"])
             key = (asset, family if family != asset else "", title, norm(obj), zh, cat, tuple(subject["related"]), basis)
             rows.setdefault(key, []).append([sha[:14], i, idx, subject["style"]])
             detail.append([vid, *paths[cat][::-1], obj, subject["style"], basis])
     db.close()
+    # The original Unclassified view included a family only when no variant was assigned.
+    assigned = set().union(*(families for key, families in previous.items() if key != "unclassified"))
+    previous["unclassified"].difference_update(assigned)
     require(len(rows) and len({k[1] or k[0] for k in rows}) == info["families"], "Family count differs")
     require(len(prefixes) == len(files) and len(detail) == 20129, "Incomplete release")
     groups = [[*key, sorted(variants)] for key,variants in sorted(rows.items())]
+    require(sum(len(family_sets[k]) for k in ids if not ids[k]) == info["families"],
+            "A work has more than one primary root")
+    require(sum(len(family_sets[k]) for k in ids if k not in ids.values()) == info["families"],
+            "A work has more than one primary leaf")
     postings = defaultdict(list)
     for n, (_, _, title, obj, zh, category, related, _, _) in enumerate(groups):
         for phrase in sorted({title, obj, zh, *title.split(), *obj.split()} - {""}):
@@ -115,7 +122,7 @@ def build(args):
     info["categories"] = [{**c, "families": len(family_sets[c["id"]])} for c in CATEGORIES]
     info["facets"]["category"] = [dict(value=key, families=len(family_sets[key])) for key in ids]
     info["aliases"] = ALIASES
-    info["counts_overlap"] = True
+    info["counts_overlap"] = False
     info["unclassified_families"] = len(family_sets["unclassified"])
     content = dict(catalog=info, synonyms=OBJECT_ALIASES, facets=[json.loads(s) for s in attributes],
                    postings=postings, groups=groups)

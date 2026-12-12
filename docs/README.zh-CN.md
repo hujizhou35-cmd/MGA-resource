@@ -4,14 +4,18 @@
 
 **给科研绘图者和 Agent 使用的免费医学素材库。** 找到器官、细胞或临床场景后，先看预览，再把选中的文件与署名一起带走。无需登录。
 
-**[打开素材库](https://mga-resource-mainly-for-agent.pages.dev/?lang=zh)**  ·  **[Agent API](https://mga-resource-mainly-for-agent.pages.dev/agent?lang=zh)**  ·  [机器可读说明](../site/public/llms.txt)  ·  [OpenAPI](../site/public/openapi.json)  ·  [Node 示例](../site/public/agent-example.mjs)
+**[打开素材库](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=zh)**  ·  **[Agent API](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/agent?lang=zh)**  ·  [机器可读说明](../site/public/llms.txt)  ·  [OpenAPI](../site/public/openapi.json)  ·  [Node 示例](../site/public/agent-example.mjs)
 
-> **版本说明** · 下方演示仓库中的 v2 功能，请在提供该版本的站点上使用。生产环境尚未核实。[查看现有 v1 调用](#v1)。
+> **版本说明** · 上方入口和以下 v2 示例访问新版预览站，正式站继续使用 v1。[查看现有 v1 调用](#v1)。
+
+**[按画面主体浏览](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=zh&category=cells)** · [全库分类变更与正反例](SUBJECT-PAGES.zh-CN.md) · [逐页检查记录](../data/diagnostics/subject-pages.json)
+
+19 个一级分类共用一套规则。单个细胞、细胞培养操作、培养用的器材分开收录。点上级查看全部下级作品，展开目录可以继续缩小范围。
 
 ## 查找一张插图
 
 ```sh
-curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
+curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
 ```
 
 先读 `items[0].results`。即使收到 HTTP 200，也要逐项核对状态。
@@ -29,7 +33,7 @@ curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
 网页中每行输入一个对象。Agent 可以一次提交整份清单。“肺功能检查”这样的复合名称应写在同一项。缺少指定亚型时，应说明缺口。普通巨噬细胞不能代替已确认的肺泡巨噬细胞。
 
 ```sh
-curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search' \
+curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search' \
   -H 'Content-Type: application/json' \
   -d '{"items":[{"id":"1","query":"肺"},{"id":"2","query":"心脏"}],"limit":3}'
 ```

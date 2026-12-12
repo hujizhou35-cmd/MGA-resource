@@ -1,0 +1,527 @@
+{
+  "index": "17c11f318501249b24ff0789e309efe8b6f3299551c0ad92acc6a472ee19d832",
+  "version": "subjects-2.bd44779c991d0de9",
+  "source": "local historical facet snapshot joined to immutable release identities",
+  "scope": "Code, membership, paging, identity and compatibility checks only. No new visual or scientific acceptance.",
+  "pages": [
+    {
+      "category": "animals",
+      "works": 1199,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "rodents",
+      "works": 173,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "mammals",
+      "works": 181,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "birds",
+      "works": 73,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "fish",
+      "works": 106,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "herpetofauna",
+      "works": 38,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "arthropods",
+      "works": 494,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "other_animals",
+      "works": 134,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "plants",
+      "works": 282,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "botany",
+      "works": 253,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "algae",
+      "works": 29,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "people",
+      "works": 349,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "staff",
+      "works": 38,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "human_figures",
+      "works": 296,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "activities",
+      "works": 15,
+      "checked": 15,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "organs",
+      "works": 256,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "cardiac",
+      "works": 22,
+      "checked": 22,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "respiratory",
+      "works": 21,
+      "checked": 21,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "digestive",
+      "works": 57,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "urinary",
+      "works": 15,
+      "checked": 15,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "nervous",
+      "works": 73,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "sensory",
+      "works": 33,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "endocrine",
+      "works": 8,
+      "checked": 8,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "reproductive",
+      "works": 12,
+      "checked": 12,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "immune_organs",
+      "works": 15,
+      "checked": 15,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "tissues_vessels",
+      "works": 523,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "vessels",
+      "works": 79,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "musculoskeletal",
+      "works": 148,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "tissues",
+      "works": 133,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "body_parts",
+      "works": 163,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "cells",
+      "works": 615,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "immune_cells",
+      "works": 162,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "blood_cells",
+      "works": 62,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "neural_cells",
+      "works": 60,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "tumor_cells",
+      "works": 9,
+      "checked": 9,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "cell_lines",
+      "works": 14,
+      "checked": 14,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "other_cells",
+      "works": 308,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "organelles",
+      "works": 253,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "compartments",
+      "works": 93,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "membranes",
+      "works": 74,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "subcellular",
+      "works": 86,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "molecules",
+      "works": 1423,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "nucleic_acids",
+      "works": 359,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "proteins",
+      "works": 521,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "receptors",
+      "works": 361,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "chemicals",
+      "works": 182,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "microbes",
+      "works": 364,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "bacteria",
+      "works": 75,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "viruses",
+      "works": 94,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "fungi",
+      "works": 47,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "parasites",
+      "works": 135,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "other_microbes",
+      "works": 13,
+      "checked": 13,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "processes",
+      "works": 165,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "development",
+      "works": 96,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "physiology",
+      "works": 24,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "cell_processes",
+      "works": 45,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "lab_equipment",
+      "works": 828,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "instruments",
+      "works": 424,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "labware",
+      "works": 404,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "experimental_actions",
+      "works": 141,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "animal_procedures",
+      "works": 54,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "lab_procedures",
+      "works": 87,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "clinical_exams",
+      "works": 81,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "diagnostics",
+      "works": 70,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "clinical_imaging",
+      "works": 11,
+      "checked": 11,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "medical_devices",
+      "works": 140,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "care_devices",
+      "works": 122,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "ppe",
+      "works": 18,
+      "checked": 18,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "samples",
+      "works": 10,
+      "checked": 10,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "fluid_samples",
+      "works": 8,
+      "checked": 8,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "other_samples",
+      "works": 2,
+      "checked": 2,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "clinical_care",
+      "works": 348,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "treatments",
+      "works": 22,
+      "checked": 22,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "medication",
+      "works": 72,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "conditions",
+      "works": 134,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "tumors",
+      "works": 36,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "health_services",
+      "works": 84,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "omics_data",
+      "works": 132,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "plots",
+      "works": 26,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "informatics",
+      "works": 106,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "illustration",
+      "works": 652,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "symbols",
+      "works": 413,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "settings",
+      "works": 41,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "objects",
+      "works": 157,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "food",
+      "works": 41,
+      "checked": 24,
+      "legacy_first_page": "same"
+    },
+    {
+      "category": "unclassified",
+      "works": 77,
+      "checked": 24,
+      "legacy_first_page": "same"
+    }
+  ],
+  "roots": 19,
+  "checked_cards_including_parent_and_child": 1895,
+  "boundary_cases": 80
+}

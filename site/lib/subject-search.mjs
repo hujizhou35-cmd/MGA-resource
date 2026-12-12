@@ -26,6 +26,18 @@ function homePage(seed,mode,start,limit){
 const terms=new Map();
 const cats=new Map();
 for(const c of catalog.categories)for(const name of [c.en,c.zh,c.id])cats.set(norm(name),c.id);
+// Subject names take precedence over broader topic navigation.
+for(const [id,words] of Object.entries({
+  animals:['animal'],plants:['plant','plants','植物'],people:['person','人物形象'],
+  organs:['organ','器官解剖'],tissues_vessels:['组织','tissues','tissues and vessels','身体部位'],
+  cells:['cell'],organelles:['organelle','organelles','细胞器'],molecules:['molecule'],
+  microbes:['微生物','microbe','microbes'],processes:['生理过程','发育过程'],
+  lab_equipment:['laboratory equipment','实验器材','实验设备','耗材'],
+  experimental_actions:['实验动作','lab procedures'],clinical_exams:['临床检查场景','clinical exams'],
+  medical_devices:['医疗器械','medical device'],samples:['生物样本','specimen','sample','samples'],
+  clinical_care:['临床护理'],omics_data:['组学','omics','omics and data components'],
+  illustration:['图示','diagrams'],unclassified:['未分类','unclassified']
+}))for(const word of words)cats.set(norm(word),id);
 for(const [name,variants] of Object.entries({...index.synonyms,
   lung:[...index.synonyms.lung,'肺部','pulmonary'], 'alveolar macrophage':['肺泡巨噬细胞','alveolar macrophages'],
   'thyroid cancer':['甲状腺癌'],'lung cancer':['肺癌'],'bone':['骨','骨骼','bones'],
@@ -63,6 +75,13 @@ function expandCategory(raw){
   });
 }
 function parse(query,filters,project,mode){
+  const format=query.match(/(?:^|\s|(?<=[\u3400-\u9fff]))(svg|png|jpg|jpeg|webp)\s*$/i);
+  if(format){
+    const value=format[1].toLowerCase();
+    assert(!filters.format||listed(filters.format).includes(value),'Conflicting file formats');
+    filters={...filters,format:value};
+    query=query.slice(0,format.index).trim();
+  }
   const raw=norm(query);
   assert(!query.trim()||raw,'Enter a medical subject');
   const {category,object,...rest}=filters;
@@ -74,7 +93,7 @@ function parse(query,filters,project,mode){
   const explicit=object?listed(object).map(canonical):null;
   let subject=canonical(raw), branch;
   // Resolve an entire phrase before considering its individual words.
-  if(raw&&!terms.has(raw)&&cats.has(raw))branch=cats.get(raw);
+  if(raw&&cats.has(raw)&&(!terms.has(raw)||Object.hasOwn(catalog.aliases,cats.get(raw))))branch=cats.get(raw);
   const full=terms.has(raw)||get('t'+raw).some(n=>groups[n][2]===raw||groups[n][3]===raw);
   if(full||branch){
     // Do not read "mouse" inside a device name as an implicit species constraint.
@@ -189,7 +208,7 @@ export async function selectPage(input,{legacy=false,db}={}){
   const marker=cursor!=null?decode(cursor):null;
   const seed=input.seed??marker?.seed??(mode==='exact'?'exact':crypto.randomUUID());
   assert(typeof seed==='string'&&seed.length>=1&&seed.length<=256,'Invalid seed');
-  const version=catalog.version+'.r2';
+  const version=catalog.version+'.r3';
   const fingerprint=await digest({version,list,seed,mode,project,filters,limit});
   if(cursor!=null)assert(marker?.fingerprint===fingerprint&&zones.includes(marker.zone)&&list.some(x=>x.id===marker.id)&&
     Number.isSafeInteger(marker.offset)&&marker.offset>0&&marker.offset%limit===0,'Stale or mismatched cursor');
@@ -200,11 +219,12 @@ export async function selectPage(input,{legacy=false,db}={}){
   if(filters.file_sha256!=null){
     const hashes=listed(filters.file_sha256);
     assert(hashes.length<=12&&hashes.every(x=>/^[a-f0-9]{64}$/.test(x)),'Invalid file SHA-256');
-    const byPrefix=new Map(hashes.map(x=>[x.slice(0,14),x]));
+    const byPrefix=new Set(hashes.map(x=>x.slice(0,14)));
     const keys=new Set();
-    for(const g of groups)for(const v of g[8])if(byPrefix.has(v[0]))keys.add(g[0]+':'+byPrefix.get(v[0])+':');
-    const verified=keys.size?await db.prepare('SELECT file_sha256 FROM file_variants WHERE eligible=1 AND ('+
-      [...keys].map(()=>'(variant_id>=? AND variant_id<?)').join(' OR ')+')').bind(...[...keys].flatMap(x=>[x,x+'~'])).all():null;
+    for(const g of groups)for(const v of g[8])if(byPrefix.has(v[0])){
+      for(const hash of hashes)if(hash.startsWith(v[0]))keys.add(g[0]+':'+hash+':');
+    }
+    const verified=keys.size?await db.prepare('SELECT v.file_sha256 '+lookup).bind(JSON.stringify([...keys])).all():null;
     verifiedFilters={...filters,file_sha256:verified?.results.length?verified.results.map(x=>x.file_sha256):['absent']};
   }
   for(const x of list){
@@ -258,6 +278,9 @@ function deliver(row,v,zone,compact){
   return {...(compact?compact(result):result),zh,style,category,subject,basis,rank_band:row.band,
     reason:reason[0]+' · '+subject,reason_zh:reason[1]+' · '+(zh||subject)};
 }
+// Keep the small JSON key array on the outside of an indexed range join.
+// A compound query per key fails on D1 when a page contains more than five keys.
+const lookup='FROM json_each(?) k CROSS JOIN file_variants v WHERE v.eligible=1 AND v.variant_id>=k.value AND v.variant_id<(k.value||char(126))';
 export async function hydrate(page,db,compact){
   const rows=page.items.flatMap(item=>zones.flatMap(zone=>item[zone]));
   const keys=[...new Set(rows.map(keyOf))];
@@ -266,8 +289,7 @@ export async function hydrate(page,db,compact){
   // Bounded primary-key range lookups. No full catalog scans, writes or client-supplied SQL.
   for(let i=0;i<keys.length;i+=36){
     const chunk=keys.slice(i,i+36);
-    const sql=chunk.map(()=>'SELECT variant_id,metadata FROM file_variants WHERE eligible=1 AND variant_id>=? AND variant_id<?').join(' UNION ALL ');
-    const run=await db.prepare(sql).bind(...chunk.flatMap(key=>[key,key+'~'])).all();
+    const run=await db.prepare('SELECT v.variant_id,v.metadata '+lookup).bind(JSON.stringify(chunk)).all();
     if(run.meta?.rows_written)throw Error('Unexpected database mutation');
     read+=run.meta?.rows_read||0;
     for(const {variant_id:id,metadata} of run.results){

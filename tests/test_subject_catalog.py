@@ -123,6 +123,83 @@ def test_additional_subject_regressions(title, root):
     assert PARENTS[subject(title)["category"]] == root
 
 
+@pytest.mark.parametrize("title,leaf", [
+    ("Adult female American dog tick", "arthropods"),
+    ("Japanese sea cucumber", "other_animals"),
+    ("Creeping bird's foot trefoil", "botany"),
+    ("Spreading earthmoss adult gametophore", "botany"),
+    ("Adult hooded rat running", "rodents"),
+    ("Young female researcher making a cross with arms", "staff"),
+    ("Spreading earthmoss protoplast", "other_cells"),
+    ("Two spotted cricket expressing GFP", "arthropods"),
+    ("Zebrafish 2-cell embryo", "development"),
+    ("Generic GWAS", "informatics"),
+    ("Chloroplast", "compartments"),
+    ("Portable DNA sequencer", "instruments"),
+    ("HIV Self Test", "diagnostics"),
+    ("Arteriosclerosis test male", "diagnostics"),
+    ("Treadmill test female", "diagnostics"),
+    ("FlyEM hemibrain", "nervous"),
+    ("Wash Hands", "activities"),
+    ("Malaria Negative", "diagnostics"),
+    ("Ureteric stalk with renal vesicle", "tissues"),
+    ("Running-wheel activity test", "animal_procedures"),
+    ("Male hip joint", "musculoskeletal"),
+    ("Zebrafish brain top view", "nervous"),
+    ("Trachea and bronchial tree", "respiratory"),
+    ("B cell with IgM receptors", "immune_cells"),
+    ("Olfactory receptor cell", "neural_cells"),
+    ("Cell intermediate filament", "subcellular"),
+    ("Drosophila fluorescent mushroom bodies", "body_parts"),
+    ("Endocytosis 2D", "cell_processes"),
+    ("Glass anemone 16 cell stage embryo", "development"),
+    ("Bacterial ribosomes with mRNA", "compartments"),
+    ("Bacteria culture loop", "labware"),
+    ("Burette clamp", "labware"),
+    ("Liquid chromatography machine", "instruments"),
+    ("qPCR machine", "instruments"),
+    ("96well pcr plate sky", "labware"),
+    ("Western blot transfer device", "instruments"),
+    ("Multiwell plate liquids", "labware"),
+    ("Counting chamber 3d 1", "labware"),
+    ("Cell sorter", "instruments"),
+    ("Ions lightblue", "chemicals"),
+    ("emptycell 3d 2", "other_cells"),
+    ("Mitochondrium blue", "compartments"),
+    ("powdery mildew colony", "fungi"),
+    ("Mycobacterium tuberculosis", "bacteria"),
+    ("Pill bug", "arthropods"),
+    ("Anemone polyp", "other_animals"),
+    ("CPAP machine", "care_devices"),
+    ("Blood smear unstained", "other_samples"),
+    ("Ultrasound device", "care_devices"),
+    ("Colonofiberscopy female", "diagnostics"),
+    ("Malaria testing", "diagnostics"),
+    ("Influenza test male", "diagnostics"),
+    ("Aortic dissection", "conditions"),
+    ("Female scientist pipetting", "lab_procedures"),
+    ("Microscope operation in PPE suit", "lab_procedures"),
+    ("Taking blood sample", "lab_procedures"),
+    ("Laminin network", "proteins"),
+    ("Single cell RNA-seq", "informatics"),
+    ("Label for industry scientist", "symbols"),
+    ("Pickup truck", "settings"),
+    ("Counting raster", "unclassified"),
+    ("Type1", "unclassified"),
+])
+def test_context_across_primary_subjects(title, leaf):
+    assert subject(title)["category"] == leaf
+
+
+def test_evidence_from_provider_metadata_is_scoped():
+    assert subject("Liver ALT", source="healthicons", tags=["Organ"])["category"] == "digestive"
+    assert subject("Liver ALT")["category"] == "unclassified"
+    ramp = subject("Gradient", source="nih-bioart", description="Vertical gradient legend for a heatmap.")
+    assert ramp["category"] == "plots"
+    assert subject("Gradient")["category"] == "unclassified"
+    assert subject("Bottles translucent 2D", source="bioicons", upstream_category="Chemistry")["category"] == "labware"
+
+
 def test_style_requires_evidence_independent_of_file_extension():
     assert subject("Heart", format="svg", source="bioicons")["style"] == "unknown"
     assert subject("Heart", format="png", source="togo")["style"] == "unknown"
