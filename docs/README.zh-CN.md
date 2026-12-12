@@ -12,6 +12,10 @@
 
 19 个一级分类共用一套规则。单个细胞、细胞培养操作、培养用的器材分开收录。点上级查看全部下级作品，展开目录可以继续缩小范围。
 
+**Agent 快速开始** · [GET /v2/search?q=lung](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung) → `items[0].results` · [新版验收记录与限制](SUBJECT-PREVIEW.md)
+
+![分类树与 Health Icons 素材预览](subject-catalog-zh.png)
+
 ## 查找一张插图
 
 ```sh

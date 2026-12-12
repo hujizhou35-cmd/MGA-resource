@@ -12,6 +12,10 @@
 
 The preview groups work by the main subject. A drawing of a cell, a cell culture procedure and a piece of lab equipment belong on separate pages. Choose a parent to browse its subcategories together, or expand the tree to narrow the result.
 
+**Agent quick start** · [GET /v2/search?q=lung](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung) → `items[0].results` · [Checks and limitations](docs/SUBJECT-PREVIEW.md)
+
+![Preview of the subject tree and the Health Icons collection](docs/subject-catalog-en.png)
+
 ## Find one illustration
 
 ```sh
