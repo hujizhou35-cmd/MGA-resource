@@ -18,7 +18,7 @@ const fail = message => { throw new Error(message); };
 
 function endpoint() {
   const u = new URL(process.env.MGA_BASE_URL || process.env.MGA_ENDPOINT ||
-    'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev');
+    'https://mga-resource-mainly-for-agent.pages.dev');
   const hosted = u.protocol === 'https:' && /^(?:[a-z0-9-]+\.)?mga-resource-mainly-for-agent\.pages\.dev$/.test(u.hostname);
   const loopback = ['http:', 'https:'].includes(u.protocol) && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
   if (!(hosted || loopback) || u.username || u.password || u.pathname !== '/' || u.search || u.hash) fail('Invalid MGA origin');

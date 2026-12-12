@@ -1,5 +1,7 @@
 # 全库分类与检索预览验收
 
+> 这是上线前的测试记录，包含当时发现的限制。当前入口为[正式站](https://mga-resource-mainly-for-agent.pages.dev/?lang=zh)和 [Agent 接口](https://mga-resource-mainly-for-agent.pages.dev/agent)。项目作者 **Jizhou Hu** · China Medical University。
+
 2026 年 12 月 12 日 · [固定预览](https://8d22291a.mga-resource-mainly-for-agent.pages.dev/?lang=zh) · [Agent 入口](https://8d22291a.mga-resource-mainly-for-agent.pages.dev/agent?lang=zh) · [全库分类变更](SUBJECT-PAGES.zh-CN.md)
 
 本次只发布到 Cloudflare Pages 的独立预览环境。预览代码为 [f984aef](https://github.com/hujizhou35-cmd/MGA-resource/commit/f984aef37af56aebf18ba1aad04632fcefa7be10)，目录版本为 `subjects-2.bd44779c991d0de9`，排序版本为 `r3`。线上可查[版本清单](https://8d22291a.mga-resource-mainly-for-agent.pages.dev/version.json)。原正式站保持原部署。

@@ -110,6 +110,26 @@ test('single, list, style, private prioritization, verified adoption and legacy 
   assert.equal(downloads,1);
 });
 
+test('project credit and public links agree across the site, repository and API', async () => {
+  const origin='https://mga-resource-mainly-for-agent.pages.dev';
+  const load=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
+  for(const path of ['README.md','docs/README.zh-CN.md','site/public/llms.txt']){
+    const text=await load(path);
+    assert.ok(text.includes(origin+'/'),path);
+    assert.ok(text.includes('Jizhou Hu')&&text.includes('China Medical University'),path);
+    assert.ok(!text.includes('subject-search-preview.'),path);
+  }
+  for(const page of ['index','agent','sources','about','404']){
+    const html=await load('site/public/'+page+'.html');
+    assert.ok(html.includes('<meta name="author" content="Jizhou Hu">'),page);
+    assert.match(html,/class="project-credit"[^>]*>.*Jizhou Hu.*China Medical University/);
+  }
+  const api=JSON.parse(await load('site/public/openapi.json'));
+  assert.equal(api.info.contact.url,origin+'/about#author');
+  assert.ok((await load('site/public/about.html')).includes('id="author"'));
+  assert.ok((await load('site/public/agent-example.mjs')).includes("'"+origin+"'"));
+});
+
 test('v1 remains documented and v2 distinguishes all three sections', async () => {
   const doc=await read(new URL('../site/public/openapi.json',import.meta.url));
   for (const path of ['/v1/search','/v1/browse','/v2/search','/v2/catalog']) assert.ok(doc.paths[path].get);

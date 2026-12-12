@@ -29,6 +29,8 @@ await cp('site/public',out,{recursive:true});
 await writeFile(join(out,'catalog-info.json'),JSON.stringify(catalog));
 await writeFile(join(out,'_redirects'),'/acceptance.json '+base+'/acceptance.json 302\n');
 const version={commit:sha,catalog_sha256:catalog.catalog_sha256,subjects:catalog.version,
+  project_author:{name:'Jizhou Hu',affiliation:'China Medical University'},
+  website:'https://mga-resource-mainly-for-agent.pages.dev/',
   originals:catalog.originals,families:catalog.families,source,
   immutable_family_metadata:base+'/catalog/',previous_production:'ab4c59ec-ce85-488c-b9b8-d0f9d9803caf',
   original_acceptance_scope:'v1 scientific catalog only',database:'mga-resource-search-v13',writes:0};

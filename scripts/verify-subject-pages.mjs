@@ -66,7 +66,7 @@ const summary=[
     const x=report.family_changes[c.id];
     const first=cases.find(e=>e.root===c.id);
     const second=cases.find(e=>e.forbidden.includes(c.id));
-    const link='https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=zh&category='+c.id;
+    const link='https://mga-resource-mainly-for-agent.pages.dev/?lang=zh&category='+c.id;
     return '| ['+c.zh+']('+link+') | '+(x.before||'新增分类')+' | '+c.families+' | '+(x.before?x.removed:'—')+' | '+(x.before?x.added:'—')+' | '+first.title+' | '+(second?.title||'见下表')+' |';
   }),
   '',

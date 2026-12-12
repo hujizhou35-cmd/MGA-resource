@@ -1,25 +1,27 @@
-# ![MGA-resource](mga-resource.svg)
+# [![MGA-resource](mga-resource.svg)](https://mga-resource-mainly-for-agent.pages.dev/?lang=zh)
 
 [English](../README.md) · **简体中文**
 
+**官方网站** · [https://mga-resource-mainly-for-agent.pages.dev/](https://mga-resource-mainly-for-agent.pages.dev/)
+
+**项目作者** · **Jizhou Hu** · China Medical University
+
 **给科研绘图者和 Agent 使用的免费医学素材库。** 找到器官、细胞或临床场景后，先看预览，再把选中的文件与署名一起带走。无需登录。
 
-**[打开素材库](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=zh)**  ·  **[Agent API](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/agent?lang=zh)**  ·  [机器可读说明](../site/public/llms.txt)  ·  [OpenAPI](../site/public/openapi.json)  ·  [Node 示例](../site/public/agent-example.mjs)
+**[打开素材库](https://mga-resource-mainly-for-agent.pages.dev/?lang=zh)**  ·  **[Agent API](https://mga-resource-mainly-for-agent.pages.dev/agent?lang=zh)**  ·  [机器可读说明](../site/public/llms.txt)  ·  [OpenAPI](../site/public/openapi.json)  ·  [Node 示例](../site/public/agent-example.mjs)
 
-> **版本说明** · 上方入口和以下 v2 示例访问新版预览站，正式站继续使用 v1。[查看现有 v1 调用](#v1)。
-
-**[按画面主体浏览](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=zh&category=cells)** · [全库分类变更与正反例](SUBJECT-PAGES.zh-CN.md) · [逐页检查记录](../data/diagnostics/subject-pages.json)
+**[按画面主体浏览](https://mga-resource-mainly-for-agent.pages.dev/?lang=zh&category=cells)** · [全库分类变更与正反例](SUBJECT-PAGES.zh-CN.md) · [逐页检查记录](../data/diagnostics/subject-pages.json)
 
 19 个一级分类共用一套规则。单个细胞、细胞培养操作、培养用的器材分开收录。点上级查看全部下级作品，展开目录可以继续缩小范围。
 
-**Agent 快速开始** · [GET /v2/search?q=lung](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung) → `items[0].results` · [新版验收记录与限制](SUBJECT-PREVIEW.md)
+**Agent 快速开始** · [GET /v2/search?q=lung](https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung) → `items[0].results` · [新版验收记录与限制](SUBJECT-PREVIEW.md)
 
 ![分类树与 Health Icons 素材预览](subject-catalog-zh.png)
 
 ## 查找一张插图
 
 ```sh
-curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
+curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
 ```
 
 先读 `items[0].results`。即使收到 HTTP 200，也要逐项核对状态。
@@ -37,7 +39,7 @@ curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev
 网页中每行输入一个对象。Agent 可以一次提交整份清单。“肺功能检查”这样的复合名称应写在同一项。缺少指定亚型时，应说明缺口。普通巨噬细胞不能代替已确认的肺泡巨噬细胞。
 
 ```sh
-curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search' \
+curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search' \
   -H 'Content-Type: application/json' \
   -d '{"items":[{"id":"1","query":"肺"},{"id":"2","query":"心脏"}],"limit":3}'
 ```
@@ -51,7 +53,7 @@ curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev
 <details>
 <summary>用 Node 22+ 管理可复用的项目</summary>
 
-在仓库根目录运行，或单独下载 [agent-example.mjs](../site/public/agent-example.mjs)。需要预览站或本机服务时，用 `MGA_BASE_URL` 指定支持 v2 的站点地址。
+在仓库根目录运行，或单独下载 [agent-example.mjs](../site/public/agent-example.mjs)。示例默认访问正式站。需要测试本机或预览环境时，可设置 `MGA_BASE_URL`。
 
 ```sh
 node site/public/agent-example.mjs init project.json "Lung study"
@@ -78,6 +80,8 @@ curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v1/search?q=lung&limit
 读取顶层 `results` 列表。分类浏览用 `/v1/browse` 和 [v1 筛选值](https://mga-resource-mainly-for-agent.pages.dev/catalog-info.json)，Node 示例可用 `search-v1`。空结果和 HTTP 503 要分别处理，服务暂时不可用时按 `Retry-After` 等待。
 
 ## 来源与许可
+
+引用本项目时可使用 [CITATION.cff](../CITATION.cff) 中的作者和单位信息。使用插图时，请同时保留对应作品的原作者和许可。
 
 2026 年 11 月发布时记录了 **19,473 件原件、7,838 个素材家族**。来源包括 NIH BioArt、SciDraw、Health Icons、Reactome、Bioicons 和 DBCLS Togo。同一文件可能有多条来源记录。通过 Bioicons 提供的历史版 Servier 作品保留各自的署名与许可。
 

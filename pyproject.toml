@@ -6,11 +6,16 @@ build-backend = "setuptools.build_meta"
 name = "mga-resources"
 version = "0.1.0"
 description = "Cloud-built medical illustration catalog, mainly for agents"
+authors = [{name = "Jizhou Hu"}]
 requires-python = ">=3.12"
 dependencies = ["Pillow>=11,<13", "CairoSVG>=2.7,<3", "defusedxml>=0.7,<1"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+
+[project.urls]
+Homepage = "https://mga-resource-mainly-for-agent.pages.dev/"
+Repository = "https://github.com/hujizhou35-cmd/MGA-resource"
 
 [tool.setuptools.packages.find]
 include = ["mga_resources*"]

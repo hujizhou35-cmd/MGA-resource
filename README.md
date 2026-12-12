@@ -1,25 +1,27 @@
-# ![MGA-resource](docs/mga-resource.svg)
+# [![MGA-resource](docs/mga-resource.svg)](https://mga-resource-mainly-for-agent.pages.dev/)
 
 **English** · [简体中文](docs/README.zh-CN.md)
 
+**Website** · [https://mga-resource-mainly-for-agent.pages.dev/](https://mga-resource-mainly-for-agent.pages.dev/)
+
+**Project author** · **Jizhou Hu** · China Medical University
+
 **Medical illustrations for researchers and drawing agents.** Find a lung, a cell or a clinical scene, check the preview and keep the exact file with its credit. Search is free and needs no sign-in.
 
-**[Open the library](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=en)**  ·  **[Agent API](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/agent?lang=en)**  ·  [Quick instructions](site/public/llms.txt)  ·  [OpenAPI](site/public/openapi.json)  ·  [Node example](site/public/agent-example.mjs)
+**[Open the library](https://mga-resource-mainly-for-agent.pages.dev/?lang=en)**  ·  **[Agent API](https://mga-resource-mainly-for-agent.pages.dev/agent?lang=en)**  ·  [Quick instructions](site/public/llms.txt)  ·  [OpenAPI](site/public/openapi.json)  ·  [Node example](site/public/agent-example.mjs)
 
-> **Version status** · The links above and v2 examples use the preview site. Production still runs v1. [Use the existing v1 endpoint](#v1).
+**[Browse by subject](https://mga-resource-mainly-for-agent.pages.dev/?lang=en&category=cells)** · [All category checks](docs/SUBJECT-PAGES.zh-CN.md) · [Machine-readable results](data/diagnostics/subject-pages.json)
 
-**[Browse by subject](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/?lang=en&category=cells)** · [All category checks](docs/SUBJECT-PAGES.zh-CN.md) · [Machine-readable results](data/diagnostics/subject-pages.json)
+The library groups illustrations by the main subject. A cell, a cell culture procedure and a piece of lab equipment belong on separate pages. Choose a parent to browse its subcategories together, or expand the tree to narrow the result.
 
-The preview groups work by the main subject. A drawing of a cell, a cell culture procedure and a piece of lab equipment belong on separate pages. Choose a parent to browse its subcategories together, or expand the tree to narrow the result.
-
-**Agent quick start** · [GET /v2/search?q=lung](https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung) → `items[0].results` · [Checks and limitations](docs/SUBJECT-PREVIEW.md)
+**Agent quick start** · [GET /v2/search?q=lung](https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung) → `items[0].results` · [Checks and limitations](docs/SUBJECT-PREVIEW.md)
 
 ![Preview of the subject tree and the Health Icons collection](docs/subject-catalog-en.png)
 
 ## Find one illustration
 
 ```sh
-curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
+curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search?q=lung'
 ```
 
 Start at `items[0].results`. Check each item’s status, even on HTTP 200.
@@ -37,7 +39,7 @@ Browse the subject tree in the library or read `GET /v2/catalog` for category ID
 In the library, enter one object per line. For an agent, send a list in one call. Keep “pulmonary function test” together as one subject. If a specific subtype is missing, report the gap. A generic macrophage cannot establish an alveolar macrophage.
 
 ```sh
-curl -sS 'https://subject-search-preview.mga-resource-mainly-for-agent.pages.dev/v2/search' \
+curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v2/search' \
   -H 'Content-Type: application/json' \
   -d '{"items":[{"id":"1","query":"lung"},{"id":"2","query":"heart"}],"limit":3}'
 ```
@@ -51,7 +53,7 @@ Send up to 8 items in 16 KiB. Each section defaults to 3 candidates and allows 1
 <details>
 <summary>Run a reusable project with Node 22+</summary>
 
-Run from the repository root or download just [agent-example.mjs](site/public/agent-example.mjs). Set `MGA_BASE_URL` to a v2 preview or local origin if needed.
+Run from the repository root or download just [agent-example.mjs](site/public/agent-example.mjs). The example uses the public website by default. Set `MGA_BASE_URL` to test a local or preview deployment.
 
 ```sh
 node site/public/agent-example.mjs init project.json "Lung study"
@@ -78,6 +80,8 @@ curl -sS 'https://mga-resource-mainly-for-agent.pages.dev/v1/search?q=lung&limit
 Read the top-level `results` list. Use `/v1/browse` for categories, [v1 filter values](https://mga-resource-mainly-for-agent.pages.dev/catalog-info.json) and `search-v1` in the Node example. An empty match list differs from HTTP 503. Respect `Retry-After` when present.
 
 ## Sources and rights
+
+To cite the software, see [CITATION.cff](CITATION.cff). Keep the original creator and license with each illustration you use.
 
 The November 2026 release recorded **19,473 originals in 7,838 artwork families**. Sources include NIH BioArt, SciDraw, Health Icons, Reactome, Bioicons and DBCLS Togo. Files may have multiple source records. Historical Servier works distributed through Bioicons retain their own credits and licenses.
 

@@ -25,3 +25,6 @@ Do not substitute the first family file. SVG can contain raster images. Preserve
 HTTP 400 means invalid input or stale cursor. For 503, honor Retry-After. A service failure is never a no-match.
 Legacy v1: GET /v1/search?q=lung&limit=3&response_profile=compact gives a single results array. Use /v1/browse without keywords. See /catalog-info.json for v1 filters.
 [Node 22+ CLI](/agent-example.mjs) · [Agent guide](/agent) · [Workbench](/)
+
+Project author · Jizhou Hu · China Medical University
+Website · https://mga-resource-mainly-for-agent.pages.dev/

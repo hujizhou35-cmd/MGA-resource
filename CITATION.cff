@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite MGA-resource for the library software. Credit each illustration's creator and follow its individual license."
+type: software
+title: "MGA-resource"
+authors:
+  - family-names: "Hu"
+    given-names: "Jizhou"
+    affiliation: "China Medical University"
+url: "https://mga-resource-mainly-for-agent.pages.dev/"
+repository-code: "https://github.com/hujizhou35-cmd/MGA-resource"

@@ -3,6 +3,10 @@
   "info": {
     "title": "MGA-resource · mainly-for-agent",
     "version": "2.0.0",
+    "contact": {
+      "name": "Jizhou Hu · China Medical University",
+      "url": "https://mga-resource-mainly-for-agent.pages.dev/about#author"
+    },
     "description": "Medical illustration components. Try GET /v2/search?q=lung on this origin. Read items[].results first. Related material cannot satisfy the requested subject. Retrieve only selected originals, verify download.sha256 and keep selected_source.provenance. Legacy v1 endpoints retain a single result list."
   },
   "servers": [
